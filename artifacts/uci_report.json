@@ -1,0 +1,378 @@
+{
+  "notebook_original": {
+    "30": {
+      "roc_auc": 0.8532,
+      "pr_auc": 0.6868,
+      "ks": 0.5525,
+      "brier": 0.0905,
+      "positive_rate": 0.1829,
+      "threshold": 0.3271,
+      "recall": 0.5764,
+      "precision": 0.7218,
+      "confusion": {
+        "tn": 18636,
+        "fp": 975,
+        "fn": 1859,
+        "tp": 2530
+      },
+      "rows": 24000,
+      "modes": {
+        "high": {
+          "threshold": 0.1161,
+          "rule": "catch at least 80% of future cases (more false alarms)",
+          "test_recall": 0.7997,
+          "test_precision": 0.3818,
+          "test_alert_rate": 0.3831
+        },
+        "balanced": {
+          "threshold": 0.3271,
+          "rule": "best balance of catching cases and being right (max F1)",
+          "test_recall": 0.5764,
+          "test_precision": 0.7218,
+          "test_alert_rate": 0.146
+        },
+        "low": {
+          "threshold": 0.7532,
+          "rule": "only the clearest 40% of cases (few false alarms)",
+          "test_recall": 0.4119,
+          "test_precision": 0.8581,
+          "test_alert_rate": 0.0878
+        }
+      },
+      "test_sep_roc_auc": 0.7729,
+      "test_auc_by_asof_month": {
+        "Jun": 0.8481,
+        "Jul": 0.8795,
+        "Aug": 0.9068,
+        "Sep": 0.7729
+      }
+    },
+    "90": {
+      "roc_auc": 0.7788,
+      "pr_auc": 0.6727,
+      "ks": 0.4187,
+      "brier": 0.1595,
+      "positive_rate": 0.3061,
+      "threshold": 0.3025,
+      "recall": 0.6654,
+      "precision": 0.542,
+      "confusion": {
+        "tn": 6262,
+        "fp": 2065,
+        "fn": 1229,
+        "tp": 2444
+      },
+      "rows": 12000,
+      "modes": {
+        "high": {
+          "threshold": 0.218,
+          "rule": "catch at least 80% of future cases (more false alarms)",
+          "test_recall": 0.7969,
+          "test_precision": 0.4514,
+          "test_alert_rate": 0.5403
+        },
+        "balanced": {
+          "threshold": 0.3025,
+          "rule": "best balance of catching cases and being right (max F1)",
+          "test_recall": 0.6654,
+          "test_precision": 0.542,
+          "test_alert_rate": 0.3757
+        },
+        "low": {
+          "threshold": 0.4964,
+          "rule": "only the clearest 40% of cases (few false alarms)",
+          "test_recall": 0.4266,
+          "test_precision": 0.71,
+          "test_alert_rate": 0.1839
+        }
+      },
+      "test_sep_roc_auc": null,
+      "test_auc_by_asof_month": {
+        "Jun": 0.7813,
+        "Jul": 0.7775
+      }
+    }
+  },
+  "monotone_with_limit_amount": {
+    "30": {
+      "roc_auc": 0.8386,
+      "pr_auc": 0.6674,
+      "ks": 0.5357,
+      "brier": 0.0924,
+      "positive_rate": 0.1829,
+      "threshold": 0.3272,
+      "recall": 0.5739,
+      "precision": 0.7264,
+      "confusion": {
+        "tn": 18662,
+        "fp": 949,
+        "fn": 1870,
+        "tp": 2519
+      },
+      "rows": 24000,
+      "modes": {
+        "high": {
+          "threshold": 0.1076,
+          "rule": "catch at least 80% of future cases (more false alarms)",
+          "test_recall": 0.8004,
+          "test_precision": 0.3543,
+          "test_alert_rate": 0.4131
+        },
+        "balanced": {
+          "threshold": 0.3272,
+          "rule": "best balance of catching cases and being right (max F1)",
+          "test_recall": 0.5739,
+          "test_precision": 0.7264,
+          "test_alert_rate": 0.1445
+        },
+        "low": {
+          "threshold": 0.7232,
+          "rule": "only the clearest 40% of cases (few false alarms)",
+          "test_recall": 0.4199,
+          "test_precision": 0.8521,
+          "test_alert_rate": 0.0901
+        }
+      },
+      "test_sep_roc_auc": 0.7594,
+      "test_auc_by_asof_month": {
+        "Jun": 0.8399,
+        "Jul": 0.8747,
+        "Aug": 0.8861,
+        "Sep": 0.7594
+      }
+    },
+    "90": {
+      "roc_auc": 0.7633,
+      "pr_auc": 0.6553,
+      "ks": 0.394,
+      "brier": 0.163,
+      "positive_rate": 0.3061,
+      "threshold": 0.2714,
+      "recall": 0.6994,
+      "precision": 0.4924,
+      "confusion": {
+        "tn": 5679,
+        "fp": 2648,
+        "fn": 1104,
+        "tp": 2569
+      },
+      "rows": 12000,
+      "modes": {
+        "high": {
+          "threshold": 0.2116,
+          "rule": "catch at least 80% of future cases (more false alarms)",
+          "test_recall": 0.8029,
+          "test_precision": 0.4297,
+          "test_alert_rate": 0.5719
+        },
+        "balanced": {
+          "threshold": 0.2714,
+          "rule": "best balance of catching cases and being right (max F1)",
+          "test_recall": 0.6994,
+          "test_precision": 0.4924,
+          "test_alert_rate": 0.4348
+        },
+        "low": {
+          "threshold": 0.4613,
+          "rule": "only the clearest 40% of cases (few false alarms)",
+          "test_recall": 0.4024,
+          "test_precision": 0.7085,
+          "test_alert_rate": 0.1738
+        }
+      },
+      "test_sep_roc_auc": null,
+      "test_auc_by_asof_month": {
+        "Jun": 0.7681,
+        "Jul": 0.7593
+      }
+    }
+  },
+  "previous_with_demographics": {
+    "30": {
+      "roc_auc": 0.835,
+      "pr_auc": 0.665,
+      "ks": 0.5356,
+      "brier": 0.0925,
+      "positive_rate": 0.1829,
+      "threshold": 0.302,
+      "recall": 0.5801,
+      "precision": 0.7225,
+      "confusion": {
+        "tn": 18633,
+        "fp": 978,
+        "fn": 1843,
+        "tp": 2546
+      },
+      "rows": 24000,
+      "modes": {
+        "high": {
+          "threshold": 0.1054,
+          "rule": "catch at least 80% of future cases (more false alarms)",
+          "test_recall": 0.8072,
+          "test_precision": 0.3405,
+          "test_alert_rate": 0.4335
+        },
+        "balanced": {
+          "threshold": 0.302,
+          "rule": "best balance of catching cases and being right (max F1)",
+          "test_recall": 0.5801,
+          "test_precision": 0.7225,
+          "test_alert_rate": 0.1468
+        },
+        "low": {
+          "threshold": 0.7201,
+          "rule": "only the clearest 40% of cases (few false alarms)",
+          "test_recall": 0.3994,
+          "test_precision": 0.856,
+          "test_alert_rate": 0.0853
+        }
+      },
+      "test_sep_roc_auc": 0.7536,
+      "test_auc_by_asof_month": {
+        "Jun": 0.8403,
+        "Jul": 0.8662,
+        "Aug": 0.8843,
+        "Sep": 0.7536
+      }
+    },
+    "90": {
+      "roc_auc": 0.7557,
+      "pr_auc": 0.6507,
+      "ks": 0.3849,
+      "brier": 0.1643,
+      "positive_rate": 0.3061,
+      "threshold": 0.2993,
+      "recall": 0.6041,
+      "precision": 0.5475,
+      "confusion": {
+        "tn": 6493,
+        "fp": 1834,
+        "fn": 1454,
+        "tp": 2219
+      },
+      "rows": 12000,
+      "modes": {
+        "high": {
+          "threshold": 0.2361,
+          "rule": "catch at least 80% of future cases (more false alarms)",
+          "test_recall": 0.755,
+          "test_precision": 0.453,
+          "test_alert_rate": 0.5101
+        },
+        "balanced": {
+          "threshold": 0.2993,
+          "rule": "best balance of catching cases and being right (max F1)",
+          "test_recall": 0.6041,
+          "test_precision": 0.5475,
+          "test_alert_rate": 0.3377
+        },
+        "low": {
+          "threshold": 0.4478,
+          "rule": "only the clearest 40% of cases (few false alarms)",
+          "test_recall": 0.4568,
+          "test_precision": 0.6557,
+          "test_alert_rate": 0.2132
+        }
+      },
+      "test_sep_roc_auc": null,
+      "test_auc_by_asof_month": {
+        "Jun": 0.7603,
+        "Jul": 0.7517
+      }
+    }
+  },
+  "darra_monotone": {
+    "30": {
+      "roc_auc": 0.8333,
+      "pr_auc": 0.6635,
+      "ks": 0.5362,
+      "brier": 0.0926,
+      "positive_rate": 0.1829,
+      "threshold": 0.3005,
+      "recall": 0.5842,
+      "precision": 0.7174,
+      "confusion": {
+        "tn": 18601,
+        "fp": 1010,
+        "fn": 1825,
+        "tp": 2564
+      },
+      "rows": 24000,
+      "modes": {
+        "high": {
+          "threshold": 0.1069,
+          "rule": "catch at least 80% of future cases (more false alarms)",
+          "test_recall": 0.7997,
+          "test_precision": 0.3493,
+          "test_alert_rate": 0.4188
+        },
+        "balanced": {
+          "threshold": 0.3005,
+          "rule": "best balance of catching cases and being right (max F1)",
+          "test_recall": 0.5842,
+          "test_precision": 0.7174,
+          "test_alert_rate": 0.1489
+        },
+        "low": {
+          "threshold": 0.7273,
+          "rule": "only the clearest 40% of cases (few false alarms)",
+          "test_recall": 0.4559,
+          "test_precision": 0.8337,
+          "test_alert_rate": 0.1
+        }
+      },
+      "test_sep_roc_auc": 0.7486,
+      "test_auc_by_asof_month": {
+        "Jun": 0.839,
+        "Jul": 0.8648,
+        "Aug": 0.8859,
+        "Sep": 0.7486
+      }
+    },
+    "90": {
+      "roc_auc": 0.755,
+      "pr_auc": 0.6501,
+      "ks": 0.3855,
+      "brier": 0.165,
+      "positive_rate": 0.3061,
+      "threshold": 0.3,
+      "recall": 0.6109,
+      "precision": 0.5418,
+      "confusion": {
+        "tn": 6429,
+        "fp": 1898,
+        "fn": 1429,
+        "tp": 2244
+      },
+      "rows": 12000,
+      "modes": {
+        "high": {
+          "threshold": 0.2383,
+          "rule": "catch at least 80% of future cases (more false alarms)",
+          "test_recall": 0.74,
+          "test_precision": 0.457,
+          "test_alert_rate": 0.4956
+        },
+        "balanced": {
+          "threshold": 0.3,
+          "rule": "best balance of catching cases and being right (max F1)",
+          "test_recall": 0.6109,
+          "test_precision": 0.5418,
+          "test_alert_rate": 0.3452
+        },
+        "low": {
+          "threshold": 0.4576,
+          "rule": "only the clearest 40% of cases (few false alarms)",
+          "test_recall": 0.4713,
+          "test_precision": 0.6445,
+          "test_alert_rate": 0.2238
+        }
+      },
+      "test_sep_roc_auc": null,
+      "test_auc_by_asof_month": {
+        "Jun": 0.7596,
+        "Jul": 0.7511
+      }
+    }
+  }
+}

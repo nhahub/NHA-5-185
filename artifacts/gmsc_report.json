@@ -1,0 +1,121 @@
+{
+  "logreg_baseline": {
+    "roc_auc": 0.859,
+    "pr_auc": 0.385
+  },
+  "darra_monotone": {
+    "roc_auc": 0.8636,
+    "pr_auc": 0.3907,
+    "brier": 0.0491,
+    "threshold": 0.2174,
+    "recall": 0.4883,
+    "precision": 0.4077,
+    "positive_rate": 0.0668,
+    "rows": 30000,
+    "confusion": {
+      "tn": 26573,
+      "fp": 1422,
+      "fn": 1026,
+      "tp": 979
+    },
+    "cv_oof_pr_auc": 0.3942,
+    "modes": {
+      "high": {
+        "threshold": 0.0612,
+        "rule": "catch at least 80% of future cases (more false alarms)",
+        "test_recall": 0.8125,
+        "test_precision": 0.1966,
+        "test_alert_rate": 0.2762
+      },
+      "balanced": {
+        "threshold": 0.2174,
+        "rule": "best balance of catching cases and being right (max F1)",
+        "test_recall": 0.4883,
+        "test_precision": 0.4077,
+        "test_alert_rate": 0.08
+      },
+      "low": {
+        "threshold": 0.2852,
+        "rule": "only the clearest 40% of cases (few false alarms)",
+        "test_recall": 0.402,
+        "test_precision": 0.463,
+        "test_alert_rate": 0.058
+      }
+    },
+    "params": {
+      "max_depth": 5,
+      "learning_rate": 0.017398074711291726,
+      "subsample": 0.9878338511058234,
+      "colsample_bytree": 0.9100531293444458,
+      "min_child_weight": 10,
+      "reg_lambda": 4.83595277646595,
+      "n_estimators": 576
+    },
+    "features": [
+      "age",
+      "derived_expense_ratio",
+      "derived_utilization_capped",
+      "dependents",
+      "derived_late_count",
+      "derived_late_severity",
+      "income_missing_flag",
+      "dependents_missing_flag",
+      "derived_placeholder_code_flag",
+      "derived_debt_ratio_outlier",
+      "derived_overspend_flag",
+      "derived_utilization_outlier_flag"
+    ]
+  },
+  "notebook_unconstrained": {
+    "roc_auc": 0.8642,
+    "pr_auc": 0.3865,
+    "brier": 0.0491,
+    "threshold": 0.0569,
+    "recall": 0.8115,
+    "precision": 0.1967,
+    "positive_rate": 0.0668,
+    "rows": 30000,
+    "confusion": {
+      "tn": 21349,
+      "fp": 6646,
+      "fn": 378,
+      "tp": 1627
+    },
+    "cv_oof_pr_auc": 0.3967,
+    "params": {
+      "max_depth": 5,
+      "learning_rate": 0.019723525961948273,
+      "subsample": 0.8752605081364054,
+      "colsample_bytree": 0.9221872190137528,
+      "min_child_weight": 10,
+      "reg_lambda": 0.9445608323990817,
+      "n_estimators": 219
+    }
+  },
+  "monotone_with_money_features": {
+    "roc_auc": 0.8644,
+    "pr_auc": 0.3949,
+    "brier": 0.0489,
+    "threshold": 0.0616,
+    "recall": 0.807,
+    "precision": 0.1967,
+    "positive_rate": 0.0668,
+    "rows": 30000,
+    "confusion": {
+      "tn": 21386,
+      "fp": 6609,
+      "fn": 387,
+      "tp": 1618
+    },
+    "cv_oof_pr_auc": 0.3965,
+    "params": {
+      "max_depth": 5,
+      "learning_rate": 0.017398074711291726,
+      "subsample": 0.9878338511058234,
+      "colsample_bytree": 0.9100531293444458,
+      "min_child_weight": 10,
+      "reg_lambda": 4.83595277646595,
+      "n_estimators": 576
+    }
+  }
+}
