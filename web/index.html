@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Darra AI – درع</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Ctext y=%2214%22 font-size=%2214%22 fill=%22%23d9a7d4%22%3E%E2%97%88%3C/text%3E%3C/svg%3E">
+<style>
+:root{color-scheme:dark;--bg:#0a080b;--card:#131014;--in:#0b090c;--ln:rgba(255,255,255,.12);--tx:#f4eff4;--mu:#9b909b;--ac:#d9a7d4;--ac2:#8f5f8b;--ok:#4ade80;--bad:#f87171;--wn:#fbbf24;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){color-scheme:light;--bg:#f3eef3;--card:#fff;--in:#f6f1f6;--ln:rgba(0,0,0,.12);--tx:#1b161b;--mu:#6d636d;--ac:#9b5c96;--ac2:#d9a7d4;--ok:#16a34a;--bad:#dc2626;--wn:#d97706}}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(900px 500px at 70% -10%,color-mix(in srgb,var(--ac) 18%,transparent),transparent),var(--bg);color:var(--tx);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}
+.app{display:grid;grid-template-columns:220px 1fr;gap:14px;padding:14px;max-width:1320px;margin:auto}
+.card{background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(0,0,0,.25)),var(--card);border:1px solid var(--ln);border-radius:20px;padding:18px;min-width:0}
+.side{display:flex;flex-direction:column;gap:6px;position:sticky;top:14px;height:calc(100vh - 28px)}
+.logo{font-weight:700;font-size:17px;margin-bottom:18px;display:flex;gap:8px;align-items:center}.logo b{color:var(--ac)}
+.side a{color:var(--tx);text-decoration:none;padding:11px 14px;border-radius:12px;opacity:.8}.side a:hover{background:linear-gradient(90deg,var(--ac2),transparent);opacity:1}
+.side small{margin-top:auto;color:var(--mu);font-size:11px;line-height:1.5}
+h1{font-size:26px;font-weight:500;margin:0}h1 em{color:var(--ac);font-style:normal}.sub{color:var(--mu);font-size:12px}
+h3{font-size:15px;font-weight:500;margin:0 0 12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.pills{display:flex;gap:6px;flex-wrap:wrap}.pill{border:1px solid var(--ln);background:var(--in);color:var(--tx);border-radius:99px;padding:9px 18px;cursor:pointer;font:inherit}
+.pill.on{background:linear-gradient(135deg,var(--ac2),var(--ac));color:#140f14;border-color:transparent;font-weight:600}.pill.sm{padding:5px 12px;font-size:12px}
+.g{display:grid;gap:14px;margin-bottom:14px}.g3{grid-template-columns:1fr 1fr 1fr}.g2{grid-template-columns:1.4fr 1fr}
+.big{font-size:34px;font-weight:600}.chip{display:inline-block;border-radius:99px;padding:3px 11px;font-size:12px;font-weight:600}
+.High,.Critical,.critical{background:rgba(248,113,113,.18);color:var(--bad)}.Medium,.Moderate,.thin{background:rgba(251,191,36,.18);color:var(--wn)}.Low,.safe{background:rgba(74,222,128,.18);color:var(--ok)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--ln)}.row:last-child{border:0}
+.fld{margin-bottom:9px}.fld label{display:flex;justify-content:space-between;font-size:12px;color:var(--mu)}.fld label b{color:var(--tx);font-weight:500}
+input[type=range]{width:100%;accent-color:var(--ac)}
+.bar{height:7px;border-radius:9px;background:var(--in);overflow:hidden;flex:1}.bar i{display:block;height:100%;border-radius:9px}
+.drv{display:grid;grid-template-columns:150px 1fr 48px;gap:8px;align-items:center;font-size:12px;margin-bottom:8px}.drv span:last-child{text-align:end;color:var(--mu)}
+.drv em{font-style:normal;color:var(--mu);font-size:10px}
+.up{background:var(--bad)}.dn{background:var(--ok)}
+.note{color:var(--mu);font-size:11px;margin-top:8px}.d{font-weight:600;font-size:12px}
+.rec{border:1px solid var(--ln);border-radius:14px;padding:11px;margin-bottom:8px;background:var(--in)}
+svg text{fill:var(--mu);font-size:10px}
+[dir=rtl] .side a{text-align:right}
+table.hist{width:100%;border-collapse:collapse;font-size:12px;table-layout:fixed}table.hist col.m{width:52px}table.hist col.s{width:38%}table.hist th{color:var(--mu);font-weight:500;text-align:start;padding:3px}
+table.hist td{padding:2px}table.hist input,table.hist select,select.inp,input.inp{width:100%;background:var(--in);color:var(--tx);border:1px solid var(--ln);border-radius:8px;padding:5px 6px;font:inherit;font-size:12px}
+.err{background:rgba(248,113,113,.15);color:var(--bad);border-radius:12px;padding:10px 14px;margin-bottom:14px;display:none}
+.busy{opacity:.55;transition:opacity .15s}
+.traj{margin-inline-start:6px}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px;text-align:start}.kv div{background:var(--in);border:1px solid var(--ln);border-radius:12px;padding:8px 10px}
+.kv small{display:block;color:var(--mu);font-size:11px}.kv b{font-size:15px;font-weight:600}
+.alert{border-inline-start:3px solid var(--wn);background:rgba(251,191,36,.08);border-radius:8px;padding:7px 10px;margin-top:7px;font-size:12px}
+.crisis{margin-top:10px;text-align:start;font-size:12px}.crisis b{color:var(--bad)}
+.base{margin-top:8px;font-size:13px}.btn{white-space:nowrap;border:1px solid var(--ln);background:var(--in);color:var(--tx);border-radius:10px;padding:5px 10px;font:inherit;font-size:12px;cursor:pointer}
+@media(max-width:1000px){.app{grid-template-columns:1fr}.side{position:static;height:auto;flex-direction:row;flex-wrap:wrap}.side small{display:none}.logo{margin:0 10px 0 0}.g3,.g2{grid-template-columns:1fr}}
+</style></head><body>
+<div class="app" id="app">
+<aside class="card side"><div class="logo"><b>◈</b> Darra AI <span style="color:var(--mu)">درع</span></div>
+<a href="#s0" id="n0"></a><a href="#s1" id="n1"></a><a href="#s2" id="n2"></a><a href="#s3" id="n3"></a><a href="#s4" id="n4"></a><small id="foot"></small></aside>
+<main>
+<div class="top"><div><h1 id="hi"></h1><div class="sub" id="sub"></div></div>
+<div class="pills"><button class="pill" data-ds="uci"></button><button class="pill" data-ds="gmsc"></button><button class="pill sm" id="lang">ع</button></div></div>
+<div class="err" id="err"></div>
+<div id="main">
+<div class="g g3" id="s0">
+<div class="card"><h3><span id="t_score"></span><span class="pills" id="hzs"></span></h3><div style="text-align:center"><svg viewBox="0 0 200 118" width="100%" style="max-width:260px"><path d="M20 100A80 80 0 0 1 180 100" fill="none" stroke="var(--in)" stroke-width="14" stroke-linecap="round"/><path id="arc" d="M20 100A80 80 0 0 1 180 100" fill="none" stroke="var(--ac)" stroke-width="14" stroke-linecap="round" stroke-dasharray="0 252"/></svg><div class="big" id="pv" style="margin-top:-52px">–</div><div style="margin-top:14px"><span class="chip" id="lvl"></span><span class="chip traj" id="traj"></span></div><div class="sub" id="thr" style="margin-top:8px"></div><div id="sens" style="margin-top:10px"></div><div class="note" id="n_score"></div><div class="base" id="basecmp"></div><div class="kv" id="kv"></div><div class="crisis" id="crisis"></div></div></div>
+<div class="card" id="s3"><h3 id="t_drv"></h3><div id="drv"></div><div class="note" id="n_drv"></div><h3 style="margin-top:16px" id="t_al"></h3><div id="alerts"></div></div>
+<div class="card"><h3><span id="t_prof"></span><span style="display:flex;gap:6px;align-items:center"><span id="samp"></span><button class="btn" id="pin"></button></span></h3><div id="ctl"></div></div></div>
+<div class="g g3">
+<div class="card" id="s1"><h3 id="t_sc"></h3><div id="sc"></div></div>
+<div class="card" id="s2"><h3 id="t_rec"></h3><div id="rec"></div></div>
+<div class="card"><h3 id="t_sav"></h3><div id="sav"></div></div></div>
+<div class="g g2" id="s4">
+<div class="card"><h3 id="t_tr"></h3><svg id="trk" viewBox="0 0 640 220" width="100%"></svg><div class="note" id="n_tr"></div></div>
+<div class="card"><h3 id="t_sw"></h3><svg id="ch" viewBox="0 0 640 220" width="100%"></svg></div></div>
+</div></main></div>
+<script>
+// --------------------------------------------------------------------------- state
+const API = (window.DARRA_API || '') + '/api';
+let ds = location.hash === '#gmsc' ? 'gmsc' : 'uci', lang = 'en', hz = '30', META = null, SAMPLES = [], R = null, timer = null, seq = 0, BASE = {uci: null, gmsc: null};
+const T = (e, a) => lang === 'ar' ? a : e, AR = () => lang === 'ar' ? '←' : '→', $ = id => document.getElementById(id);
+const F = n => n == null ? '–' : Math.round(n).toLocaleString('en-US'), P = x => x == null ? '–' : (x * 100).toFixed(1) + '%';
+const LA = {High: 'مرتفع', Medium: 'متوسط', Low: 'منخفض', Moderate: 'متوسط', Critical: 'حرج', critical: 'حرج', thin: 'ضعيف', safe: 'آمن'};
+const lbl = k => lang === 'ar' ? (LA[k] || k) : k;
+const STATUS = [[-2, 'Card not used', 'لم تُستخدم'], [-1, 'Paid in full', 'سداد كامل'], [0, 'Paid minimum', 'الحد الأدنى'],
+  [1, '1 month late', 'متأخر شهر'], [2, '2 months late', 'متأخر شهرين'], [3, '3 months late', 'متأخر 3 شهور'], [4, '4+ months late', 'متأخر 4+']];
+// Month labels follow TODAY's date (last row = current month). Labels are for the user only:
+// the model reads the rows by position (oldest -> current), never by name.
+const MONTHS = (() => {
+  const en = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const ar = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+  const now = new Date().getMonth();
+  return [5, 4, 3, 2, 1, 0].map(k => { const m = (now - k + 12) % 12; return [en[m], ar[m]]; });
+})();
+const EMPTY_HISTORY = () => Array.from({length: 6}, () => ({bill: 0, paid: 0, status: -2}));
+
+const G = {age: 38, monthly_income: 12000, monthly_debt: 5000, utilization: 60, late_30_59: 0, late_60_89: 0, late_90: 0,
+  dependents: 2, fixed_expenses: 4000, savings: 15000, shock: 15000, sensitivity: 'balanced'};
+const GF = [['age', 'Age', 'العمر', 18, 90, 1], ['monthly_income', 'Monthly income (EGP)', 'الدخل الشهري (جنيه)', 2000, 100000, 500],
+  ['monthly_debt', 'Monthly debt instalments (EGP)', 'أقساط الديون الشهرية (جنيه)', 0, 60000, 250], ['utilization', 'Card utilization %', 'استخدام البطاقة %', 0, 100, 1],
+  ['late_30_59', 'Late 30–59 days (2y)', 'تأخر 30–59 يوم (سنتين)', 0, 6, 1], ['late_60_89', 'Late 60–89 days', 'تأخر 60–89 يوم', 0, 6, 1],
+  ['late_90', 'Late 90+ days', 'تأخر 90+ يوم', 0, 6, 1], ['dependents', 'Dependents', 'عدد المعالين', 0, 8, 1],
+  ['fixed_expenses', 'Living expenses: rent, food, school… (EGP)', 'المصاريف المعيشية: إيجار، أكل، مدارس… (جنيه)', 0, 50000, 250],
+  ['savings', 'Liquid savings (EGP)', 'السيولة المتاحة (جنيه)', 0, 300000, 1000], ['shock', 'Emergency to test (EGP)', 'صدمة طارئة للاختبار (جنيه)', 0, 100000, 1000]];
+const U = {limit: 120000, age: 35, sex: 2, education: 2, marriage: 2, savings: 15000, fixed_expenses: 0, shock: 15000, sensitivity: 'balanced',
+  history: [{bill: 40000, paid: 2000, status: 0}, {bill: 42000, paid: 2000, status: 0}, {bill: 46000, paid: 1500, status: 0},
+            {bill: 52000, paid: 1500, status: 0}, {bill: 55000, paid: 0, status: 1}, {bill: 58000, paid: 1000, status: 2}]};
+const UF = [['limit', 'Credit limit (EGP)', 'الحد الائتماني (جنيه)', 10000, 800000, 5000], ['age', 'Age', 'العمر', 21, 75, 1],
+  ['savings', 'Liquid savings (EGP)', 'السيولة المتاحة (جنيه)', 0, 300000, 1000], ['fixed_expenses', 'Fixed living costs (EGP)', 'المصاريف الثابتة (جنيه)', 0, 50000, 250],
+  ['shock', 'Emergency to test (EGP)', 'صدمة طارئة للاختبار (جنيه)', 0, 100000, 1000]];
+
+// --------------------------------------------------------------------------- api
+async function api(path, body) {
+  const r = await fetch(API + path, body ? {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)} : {});
+  if (!r.ok) throw new Error((await r.json().catch(() => ({}))).detail || r.statusText);
+  return r.json();
+}
+function run() {
+  clearTimeout(timer);
+  timer = setTimeout(async () => {
+    const my = ++seq; $('main').classList.add('busy');
+    try {
+      const res = ds === 'gmsc' ? await api('/gmsc/analyze', G) : await api('/uci/analyze', U);
+      if (my !== seq) return;
+      R = res; $('err').style.display = 'none'; render();
+    } catch (e) { $('err').textContent = T('Could not reach the model: ', 'تعذر الوصول للموديل: ') + e.message; $('err').style.display = 'block'; }
+    finally { if (my === seq) $('main').classList.remove('busy'); }
+  }, 220);
+}
+
+// --------------------------------------------------------------------------- static text
+function txt() {
+  const a = lang === 'ar'; document.documentElement.lang = lang; $('app').dir = a ? 'rtl' : 'ltr';
+  $('hi').innerHTML = T('Welcome to <em>Darra AI</em>', 'مرحباً بك في <em>درع</em>');
+  $('sub').textContent = ds === 'uci' ? T('Financial early-warning · monthly tracking, 30 / 90-day risk', 'نظام إنذار مبكر مالي · متابعة شهرية، مخاطر 30 / 90 يوماً')
+                                      : T('Financial early-warning · long-term structural risk, 24 months', 'نظام إنذار مبكر مالي · المخاطر الهيكلية لمدة 24 شهراً');
+  ['Dashboard', 'Stress test', 'Best action', 'Explain', 'Tracking'].forEach((e, i) => $('n' + i).textContent = T(e, ['لوحة التحكم', 'اختبار الضغط', 'أفضل إجراء', 'التفسير', 'المتابعة'][i]));
+  document.querySelectorAll('[data-ds]').forEach(b => { b.textContent = b.dataset.ds === 'uci' ? T('Monthly tracking · 30/90 days', 'متابعة شهرية · 30/90 يوم') : T('Long-term view · 24 months', 'رؤية طويلة المدى · 24 شهر'); b.classList.toggle('on', b.dataset.ds === ds) });
+  $('lang').textContent = a ? 'EN' : 'ع';
+  $('t_score').textContent = T('Risk score', 'درجة المخاطر'); $('t_drv').textContent = T('Why? (SHAP drivers)', 'لماذا؟ (محركات SHAP)');
+  $('t_prof').textContent = T('Client profile', 'ملف العميل'); $('t_sc').textContent = T('Stress test · what-if', 'اختبار الضغط · ماذا لو');
+  $('t_rec').textContent = T('Best action optimizer', 'محسّن أفضل إجراء'); $('t_al').textContent = T('Pattern alerts', 'تنبيهات الأنماط');
+  $('pin').textContent = BASE[ds] ? T('✕ Compare', '✕ المقارنة') : T('📌 Compare', '📌 قارن'); $('t_sav').textContent = T('Savings coverage', 'تغطية المدخرات');
+  $('t_tr').textContent = ds === 'uci' ? T('Monthly risk tracking', 'تتبع المخاطر الشهري') : T('Risk by income level', 'المخاطر حسب الدخل');
+  $('t_sw').textContent = ds === 'uci' ? T('Sensitivity · share of last bill paid', 'الحساسية · نسبة سداد آخر فاتورة') : T('Sensitivity · card utilization %', 'الحساسية · استخدام البطاقة %');
+  $('hzs').innerHTML = ds === 'uci' ? ['30', '90'].map(h => `<button class="pill sm ${h === hz ? 'on' : ''}" data-hz="${h}">${h} ${T('days', 'يوم')}</button>`).join('') : `<span class="sub">${T('24 months', '24 شهراً')}</span>`;
+  let ft = T('Live model scoring · XGBoost (monotone) + Platt calibration · SHAP', 'تقييم مباشر من الموديل · XGBoost + معايرة Platt · SHAP');
+  if (META) {
+    if (ds === 'uci' && META.uci) ft += '<br>' + T('Test ROC-AUC', 'دقة الاختبار ROC-AUC') + `: 30d ${META.uci['30'].test.roc_auc} (${T('all months', 'كل الشهور')}) / ${META.uci['30'].test.test_sep_roc_auc} (${T('Sep, official default label', 'سبتمبر، عمود التعثر الرسمي')}) · 90d ${META.uci['90'].test.roc_auc}`;
+    if (ds === 'gmsc' && META.gmsc && META.gmsc.test) ft += '<br>' + T('Test ROC-AUC', 'دقة الاختبار ROC-AUC') + `: ${META.gmsc.test.roc_auc} · recall ${P(META.gmsc.test.recall)}`;
+  }
+  $('foot').innerHTML = ft;
+}
+
+// --------------------------------------------------------------------------- controls
+function slider(k, e, a, mn, mx, st, obj) {
+  return `<div class="fld"><label><span>${T(e, a)}</span><b id="v_${k}">${F(obj[k])}</b></label><input type="range" min="${mn}" max="${mx}" step="${st}" value="${obj[k]}" data-k="${k}"></div>`;
+}
+function ctl() {
+  if (ds === 'gmsc') { $('samp').innerHTML = ''; $('ctl').innerHTML = GF.map(f => slider(f[0], f[1], f[2], f[3], f[4], f[5], G)).join(''); return; }
+  $('samp').innerHTML = SAMPLES.length ? `<select class="inp" id="sampSel" style="width:auto"><option value="">${T('Sample client…', 'عميل تجريبي…')}</option><option value="new">${T('➕ New client (empty)', '➕ عميل جديد (فاضي)')}</option>${SAMPLES.map((s, i) => `<option value="${i}">${T(s.label_en, s.label_ar)} #${s.id}</option>`).join('')}</select>` : '';
+  const off = 6 - U.history.length;
+  $('ctl').innerHTML = UF.map(f => slider(f[0], f[1], f[2], f[3], f[4], f[5], U)).join('') +
+    `<table class="hist"><colgroup><col class="m"><col><col><col class="s"></colgroup><tr><th>${T('Month', 'الشهر')}</th><th>${T('Bill', 'الفاتورة')}</th><th>${T('Paid', 'المسدد')}</th><th>${T('Status', 'الحالة')}</th></tr>` +
+    U.history.map((m, i) => `<tr><td>${MONTHS[off + i][lang === 'ar' ? 1 : 0]}${i === U.history.length - 1 ? ' •' : ''}</td>
+      <td><input type="number" step="500" value="${m.bill}" data-h="${i}" data-f="bill"></td><td><input type="number" min="0" step="500" value="${m.paid}" data-h="${i}" data-f="paid"></td>
+      <td><select data-h="${i}" data-f="status">${STATUS.map(s => `<option value="${s[0]}" ${+m.status === s[0] || (s[0] === 4 && m.status > 4) ? 'selected' : ''}>${T(s[1], s[2])}</option>`).join('')}</select></td></tr>`).join('') +
+    `</table><div class="note">${T('• = current month. Amounts in any currency: the model only uses ratios (bill ÷ limit, paid ÷ bill).', '• = الشهر الحالي. المبالغ بأي عملة: الموديل بيستخدم نِسب بس (الفاتورة ÷ الحد، المسدد ÷ الفاتورة).')}</div>`;
+}
+
+// --------------------------------------------------------------------------- render
+function gauge(p, thr, level) {
+  $('arc').setAttribute('stroke-dasharray', (251.3 * Math.min(1, p)) + ' 252');
+  $('arc').setAttribute('stroke', level === 'Low' ? 'var(--ok)' : level === 'High' || level === 'Critical' ? 'var(--bad)' : 'var(--wn)');
+  $('pv').textContent = P(p); $('lvl').className = 'chip ' + level; $('lvl').textContent = lbl(level);
+  $('thr').textContent = T('Flag threshold ', 'حد الإنذار ') + P(thr) + (p >= thr ? T(' · flagged', ' · مُنبَّه') : '');
+  const cur = (ds === 'gmsc' ? G : U).sensitivity, modes = !META ? null : ds === 'gmsc' ? (META.gmsc || {}).modes : ((META.uci || {})[hz] || {}).modes;
+  const lab = {high: [T('High', 'عالية')], balanced: [T('Balanced', 'متوازنة')], low: [T('Low', 'منخفضة')]};
+  const m = modes && modes[cur];
+  $('sens').innerHTML = `<span class="sub">${T('Alert sensitivity', 'حساسية الإنذار')}:</span> ` +
+    ['high', 'balanced', 'low'].map(k => `<button class="pill sm ${k === cur ? 'on' : ''}" data-sens="${k}">${lab[k][0]}</button>`).join(' ') +
+    (m ? `<div class="note">${T('On test data: catches ', 'على بيانات الاختبار: بيمسك ')}${P(m.test_recall)} ${T('of future cases; ', 'من الحالات اللي هتحصل؛ ')}${P(m.test_precision)} ${T('of alerts are correct.', 'من التنبيهات بتطلع صح.')}</div>` : '');
+}
+function drivers(list) {
+  const mx = Math.max(...list.map(x => Math.abs(x.shap)), .01);
+  $('drv').innerHTML = list.slice(0, 7).map(x => `<div class="drv"><span>${T(x.label_en, x.label_ar)}${x.fixed ? ` <em>${T('fixed', 'ثابت')}</em>` : ''}</span><div class="bar"><i class="${x.shap > 0 ? 'up' : 'dn'}" style="width:${Math.abs(x.shap) / mx * 100}%"></i></div><span>${x.shap > 0 ? '+' : ''}${x.shap.toFixed(2)}</span></div>`).join('');
+  $('n_drv').textContent = T('Red raises risk, green lowers it (SHAP, log-odds). Associations, not causes.', 'الأحمر يرفع المخاطر والأخضر يخفضها (SHAP). ارتباطات وليست أسباباً.');
+}
+function scen(rows, key, dkey) {
+  $('sc').innerHTML = rows.map(x => { const d = x[dkey]; return `<div class="row"><span>${T(x.label_en, x.label_ar)}</span><span><span class="d" style="color:var(--${d > 0.0005 ? 'bad' : d < -0.0005 ? 'ok' : 'mu'})">${d > 0.0005 ? '▲' : d < -0.0005 ? '▼' : '■'} ${Math.abs(d * 100).toFixed(1)}</span> <span class="sub">${AR()} ${P(x[key])}</span></span></div>` }).join('') +
+    `<div class="note">${T('Change in risk, percentage points — each scenario re-scored by the model', 'التغيّر في المخاطر بالنقاط المئوية — كل سيناريو محسوب من الموديل')}</div>`;
+}
+function savings(s, due) {
+  $('sav').innerHTML = `<div class="row"><span>${T('Runway after shock (months)', 'مدة التغطية بعد الصدمة (شهور)')}</span><span><b>${s.runway_after_shock_months == null ? '∞' : s.runway_after_shock_months.toFixed(1)}</b> <span class="chip ${s.status_detail.runway}">${lbl(s.status_detail.runway)}</span></span></div>
+  <div class="row"><span>${T('Shock coverage', 'تغطية الصدمة')}</span><span><b>${s.shock_coverage == null ? '–' : s.shock_coverage.toFixed(1) + '×'}</b> <span class="chip ${s.status_detail.shock}">${lbl(s.status_detail.shock)}</span></span></div>
+  <div class="row"><span>${T('Savings after shock', 'المدخرات بعد الصدمة')}</span><b style="color:var(--${s.savings_after_shock < 0 ? 'bad' : 'tx'})">${F(s.savings_after_shock)}</b></div>
+  <div class="row"><span>${T('Monthly outflow', 'المصروفات الشهرية')}</span><b>${F(s.monthly_outflow)}</b></div>
+  ${s.months_to_depletion != null ? `<div class="row"><span>${T('Months until savings run out', 'شهور حتى نفاد المدخرات')}</span><b style="color:var(--bad)">${s.months_to_depletion.toFixed(1)}</b></div>` : ''}
+  <div class="row"><span>${T('Overall', 'الإجمالي')}</span><span class="chip ${s.status}">${lbl(s.status)}</span></div>
+  <div class="note">${ds === 'uci' ? T('Rule-based: monthly outflow = living costs + average card payment of the last 3 months (', 'قائم على قواعد: المصروفات الشهرية = المعيشية + متوسط سداد البطاقة آخر 3 شهور (') + F(due) + ').' + (R.savings.covers_card_balance ? '' : ' ' + T('Savings do not cover the full card balance (', 'المدخرات لا تغطي رصيد البطاقة كاملاً (') + F(R.savings.card_balance) + ').') : T('Rule-based (not the model): runway = savings ÷ (fixed costs + debt). Cuts: 1 / 3 months, 1× / 2× shock.', 'قائم على قواعد (مش الموديل): المدة = المدخرات ÷ (ثابت + ديون). الحدود: 1 / 3 شهور، 1× / 2× الصدمة.')}</div>`;
+}
+function lineChart(svg, xs, series, opts) {
+  const W = 640, H = 220, l = 42, b = 26, t = 14, r = 14;
+  const all = series.flatMap(s => s.y), ym = Math.min(1, Math.max(opts.thr ? opts.thr * 1.4 : 0, ...all, .05) * 1.1);
+  const lo = opts.cat ? 0 : Math.min(...xs), hi = opts.cat ? xs.length - 1 : Math.max(...xs);
+  const X = (v, i) => l + ((opts.cat ? i : v) - lo) / ((hi - lo) || 1) * (W - l - r), Y = y => t + (1 - y / ym) * (H - t - b);
+  let g = '';
+  for (let i = 0; i <= 4; i++) { const y = ym * i / 4; g += `<line x1="${l}" x2="${W - r}" y1="${Y(y)}" y2="${Y(y)}" stroke="var(--ln)"/><text x="${l - 6}" y="${Y(y) + 3}" text-anchor="end">${(y * 100).toFixed(0)}%</text>` }
+  if (opts.cat) opts.labels.forEach((v, i) => g += `<text x="${X(xs[i], i)}" y="${H - 8}" text-anchor="middle">${v}</text>`);
+  else for (let i = 0; i <= 5; i++) { const v = lo + (hi - lo) * i / 5; g += `<text x="${X(v)}" y="${H - 8}" text-anchor="middle">${F(v)}</text>` }
+  if (opts.thr) g += `<line x1="${l}" x2="${W - r}" y1="${Y(opts.thr)}" y2="${Y(opts.thr)}" stroke="var(--bad)" stroke-dasharray="4 4"/><text x="${W - r}" y="${Y(opts.thr) - 4}" text-anchor="end" style="fill:var(--bad)">${T('threshold', 'الحد')}</text>`;
+  g += `<defs><linearGradient id="gr${svg}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--ac)" stop-opacity=".35"/><stop offset="1" stop-color="var(--ac)" stop-opacity="0"/></linearGradient></defs>`;
+  series.forEach((s, k) => {
+    const d = s.y.map((y, i) => (i ? 'L' : 'M') + X(xs[i], i).toFixed(1) + ' ' + Y(y).toFixed(1)).join('');
+    if (k === 0) g += `<path d="${d}L${X(xs[xs.length - 1], xs.length - 1)} ${Y(0)}L${X(xs[0], 0)} ${Y(0)}Z" fill="url(#gr${svg})"/>`;
+    g += `<path d="${d}" fill="none" stroke="${s.color}" stroke-width="${k ? 1.6 : 2.4}" ${k ? 'stroke-dasharray="5 4"' : ''}/>`;
+    if (opts.cat) s.y.forEach((y, i) => g += `<circle cx="${X(xs[i], i)}" cy="${Y(y)}" r="${k ? 3 : 5}" fill="${s.color}"/>${k ? '' : `<text x="${X(xs[i], i)}" y="${Y(y) - 10}" text-anchor="middle" style="fill:var(--tx);font-size:11px">${P(y)}</text>`}`);
+    if (s.name) g += `<text x="${l + 8 + k * 110}" y="${t + 4}" style="fill:${s.color};font-size:11px">— ${s.name}</text>`;
+  });
+  if (opts.now != null) { const cx = X(opts.now), cy = Y(opts.nowY); g += `<line x1="${cx}" x2="${cx}" y1="${cy}" y2="${H - b}" stroke="var(--ac)" stroke-dasharray="3 3"/><circle cx="${cx}" cy="${cy}" r="6" fill="#f6d6f2" stroke="var(--ac)" stroke-width="3"/><text x="${Math.min(cx + 8, W - 80)}" y="${Math.max(cy - 10, 12)}" style="fill:var(--tx);font-size:11px">${T('now', 'الآن')} ${P(opts.nowY)}</text>`; }
+  $(svg).innerHTML = g;
+}
+function interp(xs, ys, x) { for (let i = 1; i < xs.length; i++) if (x <= xs[i]) { const f = (x - xs[i - 1]) / (xs[i] - xs[i - 1]); return ys[i - 1] + f * (ys[i] - ys[i - 1]) } return ys[ys.length - 1]; }
+
+function insights(p, stab, outlook, crisis, alerts, extra) {
+  const b = BASE[ds];
+  $('basecmp').innerHTML = b == null ? '' : `${T('Baseline', 'قبل')} <b>${P(b)}</b> ${AR()} ${T('now', 'بعد')} <b>${P(p)}</b> <span class="d" style="color:var(--${p > b + 5e-4 ? 'bad' : p < b - 5e-4 ? 'ok' : 'mu'})">(${p >= b ? '+' : ''}${((p - b) * 100).toFixed(1)} ${T('pts', 'نقطة')})</span>`;
+  $('kv').innerHTML = `<div><small>${T('Stability score', 'مؤشر الاستقرار')}</small><b>${stab == null ? '–' : stab + '/100'}</b><small>${T('more stable than ', 'أكثر استقراراً من ')}${stab == null ? '–' : stab + '%'} ${T('of clients', 'من العملاء')}</small></div>
+    <div><small>${T('Outlook', 'التوقع')}</small><b style="font-size:13px">${T(outlook.en, outlook.ar)}</b>${extra || ''}</div>`;
+  $('crisis').innerHTML = crisis && crisis.length ? `<small style="color:var(--mu)">${T('Likely crisis type', 'نوع الأزمة المحتمل')}:</small> ` + crisis.map((c, i) => `<div style="margin-top:4px"><b>${i + 1}. ${T(c.en, c.ar)}</b> — <span class="sub">${T(c.why_en, c.why_ar)}</span></div>`).join('') : '';
+  $('alerts').innerHTML = alerts.length ? alerts.map(a => `<div class="alert">⚠ ${T(a.en, a.ar)}</div>`).join('') : `<div class="sub">${T('No warning patterns detected.', 'لا توجد أنماط مقلقة.')}</div>`;
+}
+function curP() { return !R ? null : R.model === 'gmsc' ? R.probability : R.scores[hz].probability; }
+
+function render() {
+  if (!R) return; const a = lang === 'ar';
+  if (R.model === 'gmsc') {
+    gauge(R.probability, R.threshold, R.level); $('traj').style.display = 'none';
+    $('n_score').innerHTML = `<b style="color:var(--tx)">${(R.probability / R.base_rate).toFixed(1)}× ${T('the average borrower', 'متوسط المقترضين')}</b> (${T('average', 'المتوسط')} ${P(R.base_rate)})<br>` + T('Chance of serious delinquency (90+ days late) within 24 months. Medium from ', 'احتمال تعثر خطير (تأخر 90+ يوم) خلال 24 شهر. متوسط من ') + P(R.medium_cut) + '.' +
+      (R.overspending ? `<br><b style="color:var(--bad)">${T(R.overspending.en, R.overspending.ar)}</b>` : '');
+    drivers(R.drivers); scen(R.scenarios, 'p', 'd');
+    insights(R.probability, R.stability_score, R.outlook, R.crisis_type, R.alerts);
+    const rc = R.recommend; let o = '';
+    if (rc.safe) o = `<div class="rec"><span class="chip Low">${T('Safe', 'آمن')}</span> ${T('Below the flag threshold. No action required.', 'أقل من حد الإنذار. لا حاجة لإجراء.')}</div>`;
+    else o = rc.plans.map((p, k) => `<div class="rec" ${rc.reachable ? '' : 'style="opacity:.7"'}><b>${k === 0 && rc.reachable ? '★ ' : ''}${p.changes.map(c => T(c.text_en, c.text_ar)).join(' + ')}</b><div class="sub">${P(rc.base)} ${AR()} ${P(p.to)} · <span class="chip ${p.level}">${lbl(p.level)}</span></div></div>`).join('') +
+      (rc.reachable ? '' : `<div class="note">${T('Not enough with the levers the client controls; this is the best reachable.', 'العوامل القابلة للتغيير لا تكفي؛ ده أفضل تحسن ممكن.')}</div>`);
+    $('rec').innerHTML = o + `<div class="note">${T('Searches 1–2 lever combinations, smallest effort first, aiming 5% below the threshold. Late history, age and dependents are fixed.', 'يجرب تركيبات من 1–2 عامل ويختار الأقل مجهوداً. سجل التأخير والعمر والمعالون ثابتة.')}</div>`;
+    savings(R.savings);
+    const xs = R.sensitivity.x; lineChart('ch', xs, [{y: R.sensitivity.p, color: 'var(--ac)'}], {thr: R.threshold, now: R.sensitivity.now, nowY: interp(xs, R.sensitivity.p, R.sensitivity.now)});
+    // left chart for GMSC: risk vs income (computed by scenarios is not enough -> use income sweep endpoint result if present)
+    if (R.income_curve) lineChart('trk', R.income_curve.x, [{y: R.income_curve.p, color: 'var(--ac)'}], {thr: R.threshold, now: G.monthly_income, nowY: R.probability});
+    $('n_tr').textContent = T('GMSC is a single snapshot (no months), so monthly tracking is shown in the 30/90-day view.', 'داتا GMSC لقطة واحدة بدون شهور، فالتتبع الشهري موجود في عرض 30/90 يوم.');
+    return;
+  }
+  const s = R.scores[hz]; gauge(s.probability, s.threshold, s.band);
+  const tj = R.tracking.trajectory; $('traj').style.display = ''; $('traj').className = 'chip traj ' + (tj.key === 'deteriorating' ? 'High' : tj.key === 'never_late' ? 'Low' : 'Medium'); $('traj').textContent = T(tj.en, tj.ar);
+  $('n_score').textContent = hz === '30' ? T('Chance of being late on the card next month.', 'احتمال التأخر في سداد البطاقة الشهر القادم.') : T('Chance of being late at least once in the next 3 months.', 'احتمال التأخر مرة على الأقل خلال 3 شهور.');
+  drivers(s.drivers); scen(R.scenarios, 'p' + hz, 'd' + hz);
+  const tr = R.outlook.trend_pp_per_month;
+  insights(s.probability, s.stability_score, R.outlook, R.crisis_type[hz], R.alerts,
+    `<small>${T('trend', 'الاتجاه')}: <span style="color:var(--${tr > 0 ? 'bad' : 'ok'})">${tr > 0 ? '+' : ''}${tr} ${T('pts / month', 'نقطة / شهر')}</span></small>`);
+  if (hz === '90') $('n_score').textContent += ' ' + T('(90-day model is trained on Jun–Jul windows and applied to the latest month.)', '(موديل 90 يوم متدرب على نوافذ يونيو–يوليو ومطبق على آخر شهر.)');
+  const rc = R.recommend[hz]; let o = '';
+  if (rc.safe) o = `<div class="rec"><span class="chip Low">${T('Safe', 'آمن')}</span> ${T('Below the flag threshold. No action required.', 'أقل من حد الإنذار. لا حاجة لإجراء.')}</div>`;
+  else o = rc.actions.map((x, k) => !x.enough ? `<div class="rec" style="opacity:.6"><b>${T(x.label_en, x.label_ar)}</b>: ${T(x.desc_en, x.desc_ar)}<div class="sub">${P(x.from)} ${AR()} ${P(x.to)} · ${T('not enough alone', 'لا يكفي وحده')}</div></div>`
+      : `<div class="rec"><b>${k === 0 ? '★ ' : ''}${T(x.label_en, x.label_ar)}</b>: ${T(x.desc_en, x.desc_ar)}<div class="sub">${P(x.from)} ${AR()} ${P(x.to)}</div></div>`).join('');
+  if (!rc.safe && !rc.actions.length) o = `<div class="rec">${T('No change the client controls lowers the risk by 1 point or more within what they can pay.', 'مفيش تغيير في إيد العميل ينزّل الخطر نقطة أو أكتر في حدود اللي يقدر يدفعه.')}</div>`;
+  $('rec').innerHTML = o + `<div class="note">${T('Smallest change per lever that clears the flag. A payment never exceeds what the client can pay this month', 'أقل تغيير لكل عامل يزيل الإنذار. السداد عمره ما يزيد عن اللي العميل يقدر يدفعه الشهر ده')}${rc.max_affordable_payment != null ? ' (' + T('up to', 'لحد') + ' ' + Math.round(rc.max_affordable_payment).toLocaleString('en-US') + ': ' + T('already paid + savings + spare income', 'المدفوع + المدخرات + الفايض من الدخل') + ')' : ''}. ${T('Options with less than 1 point of effect are hidden. Past delays and age are fixed.', 'الاختيارات اللي أثرها أقل من نقطة مش بتظهر. التأخير السابق والعمر ثابتان.')}</div>`;
+  savings(R.savings, R.card_payment);
+  const pts = R.tracking.points;
+  lineChart('trk', pts.map(p => p.asof_month), [{y: pts.map(p => p['p' + hz]), color: 'var(--ac)', name: hz + T(' days', ' يوم')}, {y: pts.map(p => p['p' + (hz === '30' ? '90' : '30')]), color: 'var(--mu)', name: (hz === '30' ? '90' : '30') + T(' days', ' يوم')}],
+    {cat: true, labels: pts.map(p => MONTHS[p.asof_month - 1][a ? 1 : 0]), thr: s.threshold});
+  $('n_tr').textContent = T('Risk re-computed as of each month using only the history up to that month (no future data).', 'المخاطر محسوبة في كل شهر باستخدام التاريخ حتى ذلك الشهر فقط (بدون بيانات مستقبلية).');
+  const xs = R.sensitivity.x, ys = R.sensitivity['p' + hz]; lineChart('ch', xs, [{y: ys, color: 'var(--ac)'}], {thr: s.threshold, now: R.sensitivity.now, nowY: interp(xs, ys, R.sensitivity.now)});
+}
+
+// --------------------------------------------------------------------------- events
+document.addEventListener('input', e => {
+  const k = e.target.dataset.k, h = e.target.dataset.h;
+  if (k) { const v = +e.target.value, o = ds === 'gmsc' ? G : U; o[k] = v; $('v_' + k).textContent = F(v); run(); }
+  else if (h != null) { U.history[+h][e.target.dataset.f] = +e.target.value; run(); }
+});
+document.addEventListener('change', e => {
+  if (e.target.id === 'sampSel' && e.target.value === 'new') {
+    Object.assign(U, {limit: 120000, age: 35, sex: 2, education: 2, marriage: 2, savings: 15000, fixed_expenses: 0, shock: 15000, history: EMPTY_HISTORY()});
+    BASE.uci = null; txt(); ctl(); $('sampSel').value = 'new'; run();
+  }
+  else if (e.target.id === 'sampSel' && e.target.value !== '') {
+    const s = SAMPLES[+e.target.value];
+    Object.assign(U, {limit: s.limit, age: s.age, sex: s.sex, education: s.education, marriage: s.marriage,
+      history: s.history.map(m => ({bill: m.bill, paid: m.paid, status: Math.min(m.status, 8)}))});
+    ctl(); $('sampSel').value = e.target.value; run();
+  }
+});
+document.addEventListener('click', e => {
+  const c = e.target.closest('button'); if (!c) return;
+  if (c.dataset.ds && c.dataset.ds !== ds) { ds = c.dataset.ds; location.hash = ds; R = null; txt(); ctl(); run(); }
+  else if (c.dataset.hz) { hz = c.dataset.hz; txt(); render(); }
+  else if (c.dataset.sens) { (ds === 'gmsc' ? G : U).sensitivity = c.dataset.sens; BASE[ds] = null; txt(); run(); }
+  else if (c.id === 'pin') { BASE[ds] = BASE[ds] == null ? curP() : null; txt(); render(); }
+  else if (c.id === 'lang') { lang = lang === 'en' ? 'ar' : 'en'; txt(); ctl(); render(); }
+});
+(async () => {
+  txt(); ctl(); run();
+  try { META = await api('/meta'); txt(); } catch (e) {}
+  try {
+    SAMPLES = await api('/uci/samples');
+    const k = SAMPLES.findIndex(x => x.key === 'deteriorating');          // start the demo on a real deteriorating client
+    if (k >= 0) { const x = SAMPLES[k]; Object.assign(U, {limit: x.limit, age: x.age, sex: x.sex, education: x.education, marriage: x.marriage, history: x.history.map(m => ({bill: m.bill, paid: m.paid, status: Math.min(m.status, 8)}))}); }
+    if (ds === 'uci') { ctl(); if (k >= 0) $('sampSel').value = k; run(); }
+  } catch (e) {}
+})();
+</script></body></html>

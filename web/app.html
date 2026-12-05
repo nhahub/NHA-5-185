@@ -1,0 +1,659 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#7d3f78">
+<title>Darra AI · درع</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4eff5;--card:#fff;--ink:#1d1620;--ink2:#3d3440;--mu:#625866;--ln:#efe7ef;--ln2:#e4dbe5;--ac:#7d3f78;--ac-d:#5e2c5a;--ac-l:#f6eaf5;
+  --dark:#2a1d2b;--dark-mu:#cbbccc;--ok:#166534;--ok-bg:#e6f4ee;--ok-bar:#2f9e74;--wn:#92400e;--wn-bg:#fdf0d5;--wn-bar:#e0853a;--bad:#9a3412;--bad-bg:#fde9dc;--bad-bar:#c2410c;
+  --r:28px;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+html[lang=ar]{font-family:'Cairo','Plus Jakarta Sans',system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);min-height:100vh}
+a{color:var(--ac)}a:hover{color:var(--ac-d)}
+button,input,select{font-family:inherit;color:inherit}
+h1{margin:0;font-size:30px;font-weight:800;letter-spacing:-.6px}
+h2{margin:0;font-size:18px;font-weight:700}
+.app{display:flex;flex-wrap:wrap;gap:24px;padding:24px;max-width:1440px;margin:0 auto}
+.side{flex:1 1 220px;max-width:260px;background:var(--card);border-radius:var(--r);padding:26px 16px;display:flex;flex-direction:column;gap:24px;align-self:flex-start;position:sticky;top:24px;min-height:calc(100vh - 48px)}
+.brand{display:flex;align-items:center;gap:10px;padding:0 10px}
+.brand .logo{width:36px;height:36px;border-radius:12px;background:var(--ac);display:flex;align-items:center;justify-content:center}
+.brand b{font-size:18px;font-weight:800}
+.nav{display:flex;flex-direction:column;gap:4px}
+.nav a{min-height:44px;border-radius:14px;color:var(--ink2);font-size:14px;font-weight:600;text-decoration:none;display:flex;align-items:center;gap:12px;padding:0 14px}
+.nav a.on{background:var(--ac-l);color:var(--ac-d);font-weight:700}
+.nav a .dot{margin-inline-start:auto;width:8px;height:8px;border-radius:4px;background:var(--bad-bar)}
+.side .foot{margin-top:auto;display:flex;flex-direction:column;gap:12px}
+.private{background:var(--bg);border-radius:18px;padding:14px;font-size:12px;line-height:1.5;color:var(--mu)}
+.private b{display:block;color:var(--ink);font-size:13px;margin-bottom:4px}
+.lang{min-height:44px;align-self:flex-start;width:100%;border-radius:14px;border:1.5px solid var(--ln2);background:var(--card);font-weight:700;cursor:pointer}
+main{flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:20px}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;padding:8px 4px 0}
+.top .hi{font-size:14px;color:var(--mu)}
+.row{display:flex;flex-wrap:wrap;gap:20px}
+.card{background:var(--card);border-radius:var(--r);padding:24px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.card.dark{background:var(--dark);color:#fff}
+.mu{color:var(--mu)}.sm{font-size:13px;line-height:1.5}.xs{font-size:12px;line-height:1.5}
+.chip{font-size:13px;font-weight:700;padding:7px 14px;border-radius:999px;white-space:nowrap;align-self:flex-start}
+.chip.good{color:var(--ok);background:var(--ok-bg)}.chip.watch{color:var(--wn);background:var(--wn-bg)}.chip.high{color:var(--bad);background:var(--bad-bg)}
+.btn{min-height:50px;border-radius:26px;background:var(--ac);color:#fff;font-size:15px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 24px;border:none;cursor:pointer}
+.btn:hover{background:var(--ac-d);color:#fff}
+.btn.ghost{background:transparent;color:var(--ac);border:2px solid var(--ac)}
+.btn.ghost:hover{background:var(--ac-l);color:var(--ac-d)}
+.btn.small{min-height:44px;font-size:14px;padding:0 18px}
+.big{display:flex;align-items:baseline;gap:4px}.big b{font-size:64px;font-weight:800;letter-spacing:-2px;line-height:1}.big span{font-size:22px;font-weight:600;color:var(--mu)}
+.legend{display:flex;flex-direction:column;gap:12px}
+.legend div{display:flex;gap:10px;align-items:flex-start}.legend i{width:10px;height:10px;border-radius:5px;margin-top:5px;flex-shrink:0}
+.legend b{display:block;font-size:14px}.legend span{font-size:13px;color:var(--dark-mu)}
+.bar{height:10px;border-radius:5px;background:var(--ln)}.bar i{display:block;height:10px;border-radius:5px}
+.reason{display:flex;gap:12px;align-items:flex-start;font-size:14px;line-height:1.45}
+.reason i{width:10px;height:10px;border-radius:5px;flex-shrink:0;margin-top:5px}
+.banner{background:var(--dark);color:#fff;border-radius:22px;padding:16px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.banner .btn{background:#fff;color:var(--ac-d)}
+.chart{position:relative;height:240px;display:flex;align-items:flex-end;justify-content:space-around;border-bottom:1px solid var(--ln2);padding-top:30px}
+.chart .col{display:flex;flex-direction:column;align-items:center;gap:8px;width:72px;position:relative;z-index:1}
+.chart .col i{width:46px;border-radius:14px;background:#dcc6db;min-height:6px}
+.chart .col.now i{background:var(--ac)}
+.chart .col span{font-size:12px;color:var(--mu)}
+.chart .col.now span{font-size:13px;font-weight:700;color:#fff;background:var(--ink);padding:4px 10px;border-radius:999px}
+.chart .thr{position:absolute;left:0;right:0;border-top:2px dashed var(--bad-bar)}
+.chart .thr span{position:absolute;inset-inline-start:0;top:-20px;font-size:12px;font-weight:600;color:var(--bad)}
+.xlab{display:flex;justify-content:space-around}.xlab span{width:72px;text-align:center;font-size:13px;color:var(--mu)}.xlab span.now{color:var(--ink);font-weight:700}
+.wi{display:flex;flex-direction:column;gap:8px;padding:14px 0;border-bottom:1px solid var(--ln)}.wi:last-child{border-bottom:none}
+.wi .h{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:15px;font-weight:600}
+.pill{font-size:13px;font-weight:700;padding:5px 10px;border-radius:999px;white-space:nowrap}
+.pill.down{color:var(--ok);background:var(--ok-bg)}.pill.up{color:var(--bad);background:var(--bad-bg)}.pill.same{color:var(--mu);background:var(--ln)}
+.fld{display:flex;flex-direction:column;justify-content:flex-end;gap:8px;flex:1 1 200px;min-width:0}
+.fld label,.q{font-size:14px;font-weight:700}
+.fld .hint{font-size:12px;color:var(--mu);font-weight:500}
+.inp{display:flex;align-items:center;height:52px;border-radius:16px;background:var(--bg);padding:0 16px;gap:8px;border:2px solid transparent}
+.inp:focus-within{border-color:var(--ac)}
+.inp input{border:none;background:transparent;font-size:17px;font-weight:700;flex-grow:1;min-width:0;outline:none}
+.inp em{font-style:normal;font-size:13px;font-weight:600;color:var(--mu)}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{flex:1 1 130px;min-height:48px;border-radius:14px;border:1.5px solid var(--ln2);background:var(--card);font-size:14px;font-weight:600;color:var(--ink2);cursor:pointer;padding:6px 10px}
+.opt.on{border:2px solid var(--ac);background:var(--ac-l);color:var(--ac-d);font-weight:700}
+.step{display:flex;align-items:center;gap:10px}
+.step button{width:44px;height:44px;border-radius:22px;border:1.5px solid var(--ln2);background:var(--card);font-size:20px;font-weight:700;cursor:pointer}
+.step b{min-width:28px;text-align:center;font-size:18px}
+.mtable{display:flex;flex-direction:column;gap:14px}
+.mrow{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;padding-bottom:14px;border-bottom:1px solid var(--ln)}
+.mrow .mname{flex:0 0 100%;font-size:14px;font-weight:700}
+.mrow select{height:52px;border-radius:16px;border:2px solid transparent;background:var(--bg);font-size:14px;font-weight:600;padding:0 12px;flex:1 1 180px;min-width:0}
+.list{display:flex;flex-direction:column}
+.list div{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:46px;border-top:1px solid var(--ln);font-size:14px}
+.list div:first-child{border-top:none}
+.err{background:var(--bad-bg);color:var(--bad);border-radius:16px;padding:12px 16px;font-size:14px;font-weight:600}
+.busy{opacity:.55;transition:opacity .2s}
+.range{width:100%;accent-color:var(--ac)}
+.toggle{display:flex;gap:8px}
+.months{display:flex;gap:8px;flex-wrap:wrap}
+.months span{font-size:13px;font-weight:600;color:var(--ink2);background:var(--card);padding:8px 14px;border-radius:999px}
+.months span.now{color:#fff;background:var(--ac)}
+.demo{border:1.5px dashed var(--ln2);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.demo small{font-size:11px;font-weight:700;color:var(--mu);text-transform:uppercase;letter-spacing:.5px}
+.demo button{min-height:40px;border-radius:12px;border:none;background:var(--bg);font-size:13px;font-weight:600;cursor:pointer;color:var(--ink2)}
+@media (max-width:820px){
+  .app{padding:14px;gap:14px}
+  .side{position:static;max-width:none;flex:1 1 100%;min-height:0;padding:14px;gap:12px}
+  .nav{flex-direction:row;flex-wrap:wrap}.nav a{flex:1 1 40%;justify-content:center;padding:0 8px;font-size:13px}
+  .side .foot{flex-direction:row;flex-wrap:wrap}.private{display:none}.lang,.demo{flex:1 1 140px}
+  .big b{font-size:52px}h1{font-size:25px}.card{padding:20px}
+  .chart .col{width:52px}.chart .col i{width:34px}.xlab span{width:52px}
+}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <aside class="side">
+    <div class="brand"><div class="logo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/></svg></div><b id="brandName">Darra AI</b></div>
+    <nav class="nav" aria-label="Main" id="nav"></nav>
+    <div class="foot">
+      <div class="private" id="privateNote"></div>
+      <div class="demo" id="demoBox"></div>
+      <button class="lang" id="langBtn" type="button">العربية</button>
+    </div>
+  </aside>
+  <main id="main" aria-live="polite"></main>
+</div>
+
+<script>
+// ============================================================================ setup
+const API = (window.DARRA_API || '') + '/api';
+const KEY = 'darra.personal.v1';
+const ICON = {
+  home: '<path d="M3 10.5 12 3l9 7.5V21H3z"/>',
+  checkin: '<rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+  whatif: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+  profile: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>', check: '<path d="M20 6 9 17l-5-5"/>', info: '<circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/>'
+};
+const svg = (k, c = 'currentColor', s = 20) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k]}</svg>`;
+
+// What the user picks -> the payment-status code the monthly model reads (same table as darra/personal.py)
+const STATUS = [
+  {code: -1, en: 'Paid all of it', ar: 'دفعتها كلها'},
+  {code: 0, en: 'Paid the minimum', ar: 'دفعت الحد الأدنى'},
+  {code: 1, en: '1 month late', ar: 'متأخر شهر'},
+  {code: 2, en: '2 months late', ar: 'متأخر شهرين'},
+  {code: 3, en: '3+ months late', ar: 'متأخر 3 شهور أو أكتر'},
+  {code: -2, en: "Didn't use the card", ar: 'ما استخدمتش البطاقة'},
+];
+const MON_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const MON_AR = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+
+let S = load();
+let R = null;           // last analysis from the API
+let busy = false, seq = 0;
+let AUTH = {mode: 'login', err: '', busy: false, user: ''};
+// "Simulate next month" is a presentation helper only: open the site with ?demo=1 to show it
+const DEMO = new URLSearchParams(location.search).has('demo');
+
+// The browser keeps only the language, the login token and the demo month offset.
+// Profile and months live in the user's account (SQLite database on the server, see darra/db.py).
+function load() {
+  let s = {};
+  try { s = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+  return {lang: s.lang || 'en', token: s.token || null, offset: s.offset || 0, user: null, profile: null, months: [], loading: !!s.token};
+}
+function save() { try { localStorage.setItem(KEY, JSON.stringify({lang: S.lang, token: S.token, offset: S.offset})); } catch (e) {} }
+
+const ar = () => S.lang === 'ar';
+const T = (en, a) => ar() ? a : en;
+const num = v => Math.round(+v || 0).toLocaleString('en-US');
+const pct = v => (v == null ? '–' : (100 * v < 10 && 100 * v > 0 ? (100 * v).toFixed(1) : Math.round(100 * v)) + '%');
+
+// months are stored as "YYYY-MM"; "today" can be moved forward in demo mode (Simulate next month)
+function monthKey(offset = 0) {
+  const d = new Date(); d.setDate(1); d.setMonth(d.getMonth() + (S.offset || 0) + offset);
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
+}
+function monthName(key, long) { const m = +key.slice(5) - 1; return ar() ? MON_AR[m] : (long ? new Date(2000, m, 1).toLocaleString('en-US', {month: 'long'}) : MON_EN[m]); }
+function shiftKey(key, n) { const [y, m] = key.split('-').map(Number); const d = new Date(y, m - 1 + n, 1); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'); }
+const hasCard = () => S.profile && S.profile.hasCard && S.profile.limit > 0;
+const checkinDue = () => hasCard() && S.months.length && S.months[S.months.length - 1].key < monthKey();
+
+// ============================================================================ API
+function payload(over = {}) {
+  const p = {...S.profile, ...over};
+  const months = (over.months || S.months).slice(-6);
+  const body = {age: +p.age, monthly_income: +p.income, instalments: +p.instalments, living_costs: +p.living,
+    savings: +p.savings, dependents: +p.dependents, late_30_59: +p.late1, late_60_89: +p.late2, late_90: +p.late3};
+  if (p.hasCard && +p.limit > 0 && months.length >= 3) {
+    body.card_limit = +p.limit;
+    body.history = months.map(m => ({bill: +m.bill, paid: +m.paid, status: +m.status}));
+  }
+  return body;
+}
+async function api(path, method = 'GET', body) {
+  const h = {'Content-Type': 'application/json'};
+  if (S.token) h.Authorization = 'Bearer ' + S.token;
+  const r = await fetch(API + path, {method, headers: h, body: body === undefined ? undefined : JSON.stringify(body)});
+  let j = null; try { j = await r.json(); } catch (e) {}
+  if (r.status === 401 && path.startsWith('/me')) { signedOut(); throw new Error(T('Please log in again.', 'سجّل دخول تاني.')); }
+  if (!r.ok) {
+    const d = j && j.detail;
+    throw new Error(typeof d === 'string' ? d : Array.isArray(d) ? d.map(x => (x.msg || '').replace('Value error, ', '')).join(' · ') : r.statusText);
+  }
+  return j;
+}
+function takeMe(me) { S.user = me.username; S.profile = me.profile; S.months = me.months || []; S.loading = false; }
+function signedOut() { S.token = null; S.user = null; S.profile = null; S.months = []; S.loading = false; R = null; F = null; CI = null; TRY = null; tryRes = null; save(); location.hash = ''; paint(); }
+async function analyze(body) {
+  const r = await fetch(API + '/personal/analyze', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)});
+  if (!r.ok) { let m = r.statusText; try { const j = await r.json(); m = JSON.stringify(j.detail || j); } catch (e) {} throw new Error(m); }
+  return r.json();
+}
+async function refresh() {
+  if (!S.profile) return;
+  const my = ++seq; busy = true; paint();
+  try { const res = await analyze(payload()); if (my === seq) { R = res; R._err = null; } }
+  catch (e) { if (my === seq) R = {_err: e.message}; }
+  finally { if (my === seq) { busy = false; paint(); } }
+}
+
+// ============================================================================ chrome
+function route() {
+  if (S.loading) return 'loading';
+  if (!S.token || !S.user) return 'auth';
+  const h = location.hash.replace('#', '');
+  return S.profile ? (['home', 'checkin', 'whatif', 'profile'].includes(h) ? h : 'home') : 'setup';
+}
+function chrome() {
+  const r = route();
+  document.documentElement.lang = S.lang; document.documentElement.dir = ar() ? 'rtl' : 'ltr';
+  const items = [['home', T('Home', 'الرئيسية')], ['checkin', T('Monthly check-in', 'التسجيل الشهري')], ['whatif', T('What if?', 'ماذا لو؟')], ['profile', T('My profile', 'بياناتي')]];
+  document.getElementById('nav').innerHTML = S.profile ? items.map(([k, l]) => `<a href="#${k}" class="${r === k ? 'on' : ''}" ${r === k ? 'aria-current="page"' : ''}>${svg(k)}${l}${k === 'checkin' && checkinDue() ? `<span class="dot" aria-label="${T('due', 'مطلوب')}"></span>` : ''}</a>`).join('') : '';
+  document.getElementById('brandName').textContent = T('Darra AI', 'درع');
+  document.getElementById('privateNote').innerHTML = `<b>${T('Your data', 'بياناتك')}</b>${T('Saved in your Darra account. Your password is stored encrypted, nobody can read it. You can delete your account and everything in it from My profile.', 'محفوظة في حسابك على درع. الباسورد متخزّن متشفّر ومحدش يقدر يقراه. وتقدر تمسح حسابك وكل بياناته من "بياناتي".')}`;
+  document.getElementById('langBtn').textContent = ar() ? 'English' : 'العربية';
+  const box = document.getElementById('demoBox');
+  box.style.display = S.user ? '' : 'none';
+  box.innerHTML = S.user ? `<small>${T('Signed in as', 'داخل باسم')}</small>
+    <b style="font-size:14px;overflow-wrap:anywhere">${esc(S.user)}</b>
+    ${DEMO && S.profile && hasCard() ? `<button type="button" data-act="nextmonth">${T('Simulate next month', 'انتقل للشهر الجاي')}</button>` : ''}
+    <button type="button" data-act="logout">${T('Log out', 'تسجيل خروج')}</button>` : '';
+}
+function paint() {
+  chrome();
+  const r = route(), m = document.getElementById('main');
+  m.classList.toggle('busy', busy && !!R && !R._err);
+  m.innerHTML = r === 'loading' ? `<div class="card"><span class="mu">${T('Opening your account…', 'بنفتح حسابك…')}</span></div>` : r === 'auth' ? viewAuth() : r === 'setup' ? viewSetup() : r === 'checkin' ? viewCheckin() : r === 'whatif' ? viewWhatIf() : r === 'profile' ? viewProfile() : viewHome();
+  if (r === 'whatif') wireTry();
+}
+
+// ============================================================================ Home
+function viewHome() {
+  if (!R) return `<div class="card"><span class="mu">${T('Working out your numbers…', 'بنحسب أرقامك…')}</span></div>`;
+  if (R._err) return `<div class="err">${T('Could not reach the model: ', 'تعذر الوصول للموديل: ')}${R._err}</div>`;
+  const P = S.profile, h = R.health, nm = R.next_month, ty = R.two_years, b = R.budget, sn = R.safety_net;
+  let line;
+  if (nm) {
+    const pts = nm.tracking, prev = pts.length > 1 ? pts[pts.length - 2].p : null;
+    line = T(`${pct(nm.probability)} chance you fall behind on your card next month.`, `احتمال ${pct(nm.probability)} إنك تتأخر في سداد البطاقة الشهر الجاي.`) +
+      (prev != null ? ' ' + T(`Last month it was ${pct(prev)}.`, `الشهر اللي فات كان ${pct(prev)}.`) : '');
+  } else line = T(`${pct(ty.probability)} chance of a serious money crisis in the next 2 years.`, `احتمال ${pct(ty.probability)} لأزمة مالية كبيرة خلال السنتين الجايين.`);
+
+  const due = checkinDue() ? `<div class="banner"><span style="font-weight:700">${T(`Your ${monthName(monthKey(), true)} check-in is due.`, `التسجيل الشهري لشهر ${monthName(monthKey())} مستني.`)}</span><a class="btn small" href="#checkin">${T('Check in now', 'سجّل دلوقتي')}</a></div>` : '';
+  const noCard = !hasCard() ? `<div class="banner"><span>${T('No credit card added, so we show the 2-year view only. Add a card in My profile for month-by-month tracking.', 'مفيش بطاقة ائتمان، فبنعرض رؤية السنتين بس. ضيف بطاقة من "بياناتي" علشان المتابعة الشهرية.')}</span><a class="btn small" href="#profile">${T('Add a card', 'ضيف بطاقة')}</a></div>` : '';
+
+  return `${due}${noCard}
+  <div class="top"><div><div class="hi">${T('Hi there', 'أهلاً بيك')}</div><h1>${T(`Your money in ${monthName(monthKey(), true)}`, `فلوسك في ${monthName(monthKey())}`)}</h1></div>
+    ${hasCard() ? `<a class="btn" href="#checkin">${svg('plus', '#fff', 18)}${T('Monthly check-in', 'التسجيل الشهري')}</a>` : ''}</div>
+  <div class="row">
+    <section class="card" style="flex:1 1 300px">
+      <span class="sm mu">${T('Financial health', 'صحتك المالية')}</span>
+      <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap">
+        <div class="big" dir="ltr"><b>${h.score == null ? '–' : h.score}</b><span>/100</span></div><span class="chip ${h.key}">${T(h.en, h.ar)}</span></div>
+      <span style="font-size:14px;line-height:1.55;color:var(--ink2)">${line}</span>
+      <span class="xs mu">${h.score == null ? '' : T(`Healthier than ${h.score}% of people in the data.`, `أحسن من ${h.score}% من الناس في الداتا.`)}</span>
+    </section>
+    ${donut(b)}
+    <div style="flex:1 1 280px;display:flex;flex-direction:column;gap:20px">
+      ${safety(sn)}
+      <section class="card" style="gap:8px">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><h2 style="font-size:15px">${T('Next 2 years', 'السنتين الجايين')}</h2>
+          <span class="chip ${ty.level === 'Low' ? 'good' : ty.level === 'Medium' ? 'watch' : 'high'}" style="font-size:12px;padding:6px 12px">${T(ty.level === 'Low' ? 'Stable' : ty.level === 'Medium' ? 'Watch zone' : 'At risk', ty.level === 'Low' ? 'مستقر' : ty.level === 'Medium' ? 'منطقة مراقبة' : 'في خطر')}</span></div>
+        <span class="sm mu">${T(`${pct(ty.probability)} chance of a serious money crisis, ${ty.times_average.toFixed(1)}× the average person (${pct(ty.average)}).`, `احتمال ${pct(ty.probability)} لأزمة مالية كبيرة، يعني ${ty.times_average.toFixed(1)} مرة قد المتوسط (${pct(ty.average)}).`)}</span>
+      </section>
+    </div>
+  </div>
+  <div class="row">
+    ${nm ? chart(nm) : ''}
+    <div style="flex:2 1 340px;display:flex;flex-direction:column;gap:20px">
+      ${actionCard()}
+      ${whyCard()}
+    </div>
+  </div>`;
+}
+function donut(b) {
+  const inc = Math.max(b.income, 1), parts = [[b.instalments, '#c98bc4', T('Instalments', 'الأقساط')], [b.living_costs, '#f2b25c', T('Living costs', 'المصاريف')], [Math.max(b.left, 0), '#7fc8b0', T('Left over', 'الباقي')]];
+  const C = 2 * Math.PI * 52; let off = 0, arcs = '';
+  const tot = Math.max(inc, b.instalments + b.living_costs);
+  parts.forEach(([v, c]) => { const L = C * v / tot; if (L > 0) arcs += `<circle cx="66" cy="66" r="52" fill="none" stroke="${c}" stroke-width="16" stroke-dasharray="${L.toFixed(1)} ${C.toFixed(1)}" stroke-dashoffset="${(-off).toFixed(1)}" transform="rotate(-90 66 66)"/>`; off += L; });
+  const share = Math.round(100 * (b.instalments + b.living_costs) / inc);
+  return `<section class="card dark" style="flex:1 1 340px;flex-direction:row;flex-wrap:wrap;align-items:center;gap:22px">
+    <svg width="148" height="148" viewBox="0 0 132 132" role="img" aria-label="${T('Where your income goes', 'دخلك رايح فين')}: ${share}%">
+      <circle cx="66" cy="66" r="52" fill="none" stroke="#3b2c3c" stroke-width="16"/>${arcs}
+      <text x="66" y="64" text-anchor="middle" fill="#fff" font-size="22" font-weight="800">${share}%</text>
+      <text x="66" y="82" text-anchor="middle" fill="#cbbccc" font-size="11">${T('goes to bills', 'رايح فواتير')}</text></svg>
+    <div class="legend"><span style="font-size:13px;color:var(--dark-mu)">${T('Income', 'الدخل')} ${num(b.income)}</span>
+      ${parts.map(([v, c, l]) => `<div><i style="background:${c}"></i><div><b>${l}</b><span>${num(v)}</span></div></div>`).join('')}
+      ${b.left < 0 ? `<span style="font-size:13px;color:#f8b4a0;font-weight:700">${T('You spend ' + num(-b.left) + ' more than you earn', 'بتصرف ' + num(-b.left) + ' أكتر من دخلك')}</span>` : ''}</div>
+  </section>`;
+}
+function safety(sn) {
+  const m = sn.months, w = m == null ? 100 : Math.min(100, 100 * m / sn.target_months), col = m == null || m >= 6 ? 'var(--ok-bar)' : m >= 3 ? 'var(--wn-bar)' : 'var(--bad-bar)';
+  return `<section class="card" style="gap:10px">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><h2 style="font-size:15px">${T('Emergency fund', 'صندوق الطوارئ')}</h2>
+      <span style="font-size:14px;font-weight:700;color:${m != null && m < 3 ? 'var(--bad)' : 'var(--ink)'}">${m == null ? T('No monthly bills', 'مفيش مصاريف شهرية') : T(`${m.toFixed(1)} of 6 months`, `${m.toFixed(1)} من 6 شهور`)}</span></div>
+    <div class="bar"><i style="width:${w}%;background:${col}"></i></div>
+    <span class="sm mu">${sn.after_shock < 0 ? T(`An emergency of ${num(sn.shock)} would be ${num(-sn.after_shock)} more than your savings.`, `طوارئ ${num(sn.shock)} هتبقى أكتر من مدخراتك بـ ${num(-sn.after_shock)}.`)
+      : T(`An emergency of ${num(sn.shock)} would leave you ${num(sn.after_shock)}.`, `طوارئ ${num(sn.shock)} هتسيبلك ${num(sn.after_shock)}.`)}</span>
+  </section>`;
+}
+function chart(nm) {
+  const pts = nm.tracking, n = S.months.length, top = Math.max(nm.threshold * 1.35, ...pts.map(p => p.p), .1), H = 190;
+  const lab = p => { const i = n - 1 - (6 - p.asof_month); return S.months[i] ? monthName(S.months[i].key) : ''; };
+  return `<section class="card" style="flex:3 1 460px;gap:16px">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap"><h2>${T('Month by month', 'شهر بشهر')}</h2>
+      <span class="sm mu">${T('Risk of falling behind, worked out again each month', 'خطر التأخير، محسوب من جديد كل شهر')}</span></div>
+    <div class="chart" style="height:${H + 40}px">
+      <div class="thr" style="bottom:${(H * nm.threshold / top).toFixed(0)}px"><span>${T('warning line', 'خط الإنذار')} ${pct(nm.threshold)}</span></div>
+      ${pts.map((p, i) => `<div class="col ${i === pts.length - 1 ? 'now' : ''}"><span>${pct(p.p)}</span><i style="height:${Math.max(6, H * p.p / top).toFixed(0)}px"></i></div>`).join('')}
+    </div>
+    <div class="xlab">${pts.map((p, i) => `<span class="${i === pts.length - 1 ? 'now' : ''}">${lab(p)}</span>`).join('')}</div>
+    <span class="xs mu">${pts.length < 4 ? T('Each check-in adds a month to this chart.', 'كل تسجيل شهري بيزوّد شهر في الرسمة دي.') : T('Each month only uses what happened up to that month.', 'كل شهر محسوب باللي حصل لحد الشهر ده بس.')}</span>
+  </section>`;
+}
+function actionCard() {
+  const a = R.action;
+  const sn = R.safety_net, thin = sn.months != null && sn.months < 3;
+  const target = sn.monthly_outflow * 3 - sn.savings;
+  const body = !a ? `<div class="reason"><i style="background:var(--ok-bar)"></i><span>${T('You are below the warning line. Keep paying your bills on time.', 'إنت تحت خط الإنذار. كمّل ادفع فواتيرك في ميعادها.')}</span></div>` +
+      (thin ? `<div class="reason"><i style="background:var(--wn-bar)"></i><span>${T(`Your savings cover only ${sn.months.toFixed(1)} months of bills. Try to save ${num(target)} more to reach 3 months.`, `مدخراتك تكفي ${sn.months.toFixed(1)} شهر بس من المصاريف. حاول تحوّش ${num(target)} كمان علشان توصل لـ 3 شهور.`)}</span></div>` : '')
+    : `<div style="display:flex;gap:14px;align-items:center">
+        <div style="width:44px;height:44px;border-radius:14px;background:${a.enough ? 'var(--ok-bg)' : 'var(--wn-bg)'};display:flex;align-items:center;justify-content:center;flex-shrink:0">${svg(a.enough ? 'check' : 'info', a.enough ? '#166534' : '#92400e', 22)}</div>
+        <div style="display:flex;flex-direction:column;gap:4px;flex-grow:1"><span style="font-size:15px;font-weight:700">${T(a.en, a.ar)}</span>
+          <span class="sm mu">${a.kind === 'gap' ? T('Spending more than you earn comes first: no other step works while the gap is open.', 'الصرف أكتر من الدخل أول حاجة: مفيش خطوة تانية هتنفع والفرق ده مفتوح.') : a.kind === 'none_affordable' ? T('Based on your savings and spare income.', 'محسوب على مدخراتك والفايض من دخلك.') : a.enough ? T('This brings you below the warning line, and it fits what you can pay.', 'ده بينزّلك تحت خط الإنذار، وفي حدود اللي تقدر تدفعه.') : T('Not enough on its own, but it is the biggest step you can afford.', 'مش كفاية لوحده، بس ده أكبر خطوة تقدر عليها.')}</span></div>
+        ${a.kind === 'none_affordable' ? '' : `<span style="font-size:14px;font-weight:700;color:var(--ok);white-space:nowrap" dir="ltr">${pct(a.from)} → ${pct(a.to)}</span>`}</div>`;
+  return `<section class="card"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><h2>${T('What to do now', 'تعمل إيه دلوقتي')}</h2><a href="#whatif" class="sm" style="font-weight:600">${T('Other options', 'اختيارات تانية')}</a></div>${body}</section>`;
+}
+function whyCard() {
+  const r = R.reasons, w = R.warnings || [];
+  const bad = r.bad.map(x => `<div class="reason"><i style="background:${x.strength === 'strong' ? 'var(--bad-bar)' : 'var(--wn-bar)'}"></i><span>${T(x.en, x.ar)}</span></div>`).join('');
+  const good = r.good.map(x => `<div class="reason"><i style="background:var(--ok-bar)"></i><span>${T(x.en, x.ar)}</span></div>`).join('');
+  const warn = w.map(x => `<div class="reason"><i style="background:var(--wn-bar);border-radius:2px"></i><span>${T(x.en, x.ar)}</span></div>`).join('');
+  return `<section class="card"><h2>${T('Why?', 'ليه؟')}</h2>
+    ${bad || `<span class="sm mu">${T('Nothing is pushing your risk up much.', 'مفيش حاجة بترفع الخطر بشكل كبير.')}</span>`}
+    ${good ? `<span class="xs mu" style="font-weight:700;margin-top:6px">${T('What is helping you', 'اللي في صالحك')}</span>${good}` : ''}
+    ${warn ? `<span class="xs mu" style="font-weight:700;margin-top:6px">${T('Warning signs', 'علامات تحذير')}</span>${warn}` : ''}
+    <span class="xs mu" style="margin-top:4px">${T('From the models: things linked with risk in real data, not proof of cause.', 'من الموديلات: حاجات مرتبطة بالخطر في داتا حقيقية، مش إثبات إنها السبب.')}</span></section>`;
+}
+
+// ============================================================================ Check-in
+let CI = null;
+function viewCheckin() {
+  if (!hasCard()) return `<div class="top"><h1>${T('Monthly check-in', 'التسجيل الشهري')}</h1></div><div class="card"><span>${T('Monthly check-in tracks your credit-card bill. Add a card in My profile to use it.', 'التسجيل الشهري بيتابع فاتورة البطاقة. ضيف بطاقة من "بياناتي" علشان تستخدمه.')}</span><a class="btn small" href="#profile" style="align-self:flex-start">${T('Go to My profile', 'روح لبياناتي')}</a></div>`;
+  const k = monthKey(), ex = S.months.find(m => m.key === k);
+  if (!CI || CI.key !== k) CI = ex ? {...ex} : {key: k, bill: '', paid: '', status: null};
+  const shown = [...S.months.filter(m => m.key !== k).slice(-5).map(m => m.key), k];
+  return `<div class="top"><div><h1>${T(`${monthName(k, true)} check-in`, `تسجيل شهر ${monthName(k)}`)}</h1>
+      <div class="sm mu" style="margin-top:6px">${T('About a minute. We keep your past months, so you never type them again.', 'حوالي دقيقة. بنحفظ الشهور اللي فاتت، فمش هتكتبها تاني.')}</div></div></div>
+    <div class="months">${shown.map(x => `<span class="${x === k ? 'now' : ''}">${monthName(x)}${x === k ? '' : ' ✓'}</span>`).join('')}</div>
+    <div class="row" style="align-items:flex-start">
+      <section class="card" style="flex:3 1 440px;gap:20px">
+        <h2>${T("This month's card", 'بطاقة الشهر ده')}</h2>
+        <div class="row" style="gap:16px">
+          ${money('ci_bill', T('Card bill', 'فاتورة البطاقة'), CI.bill)}
+          ${money('ci_paid', T('How much did you pay?', 'دفعت كام؟'), CI.paid)}
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px"><span class="q" id="q_status">${T('How is your card payment this month?', 'وضع سداد البطاقة الشهر ده إيه؟')}</span>
+          <div class="opts" role="group" aria-labelledby="q_status">${STATUS.map(s => `<button type="button" class="opt ${CI.status === s.code ? 'on' : ''}" aria-pressed="${CI.status === s.code}" data-status="${s.code}">${T(s.en, s.ar)}</button>`).join('')}</div>
+          <span class="xs mu">${T('We turn your answer into the payment status the model reads. No codes to learn.', 'بنحوّل إجابتك لحالة السداد اللي الموديل بيقراها. مفيش أكواد تحفظها.')}</span></div>
+        <div id="ci_err"></div>
+      </section>
+      <div style="flex:2 1 320px;display:flex;flex-direction:column;gap:20px">
+        <section class="card" style="gap:4px"><div style="display:flex;justify-content:space-between;align-items:baseline;padding-bottom:8px"><h2 style="font-size:16px">${T('Anything changed?', 'في حاجة اتغيرت؟')}</h2><a class="xs" href="#profile">${T('Edit in My profile', 'عدّل من بياناتي')}</a></div>
+          <div class="list">${[[T('Monthly income', 'الدخل الشهري'), S.profile.income], [T('Loan instalments', 'الأقساط'), S.profile.instalments], [T('Rent, food, school…', 'إيجار، أكل، مدارس…'), S.profile.living], [T('Savings', 'المدخرات'), S.profile.savings], [T('Card limit', 'حد البطاقة'), S.profile.limit]].map(([l, v]) => `<div><span class="mu">${l}</span><b>${num(v)}</b></div>`).join('')}</div></section>
+        <button class="btn" type="button" data-act="saveCheckin">${T('Save and see my health', 'احفظ وشوف صحتك المالية')}</button>
+      </div>
+    </div>`;
+}
+function money(id, label, v, hint) {
+  return `<div class="fld"><label for="${id}">${label}${hint ? ` <span class="hint">${hint}</span>` : ''}</label><div class="inp"><input id="${id}" inputmode="decimal" value="${v === '' || v == null ? '' : num(v)}" placeholder="0" data-money><em>EGP</em></div></div>`;
+}
+const readMoney = id => { const el = document.getElementById(id); return el ? +String(el.value).replace(/[^\d.]/g, '') || 0 : 0; };
+
+// ============================================================================ What if
+// Spoken in words for ordinary users (review feedback): what helps, what hurts, and where you would end up.
+// The percentages are still there behind "Show the numbers".
+let TRY = null, tryRes = null, tryTimer = null, SHOWNUM = false;
+const LEVEL_DOT = {good: 'var(--ok-bar)', watch: 'var(--wn-bar)', high: 'var(--bad-bar)'};
+function levelChip(lv) {
+  return `<span class="chip ${lv.key}" style="display:inline-flex;align-items:center;gap:6px;font-size:13px;padding:6px 12px"><i style="width:8px;height:8px;border-radius:4px;background:${LEVEL_DOT[lv.key]}"></i>${T(lv.en, lv.ar)}</span>`;
+}
+// how big a change is, in words: relative change, but a 15-point move always counts as big
+function changeOf(from, to) {
+  const d = to - from, m = Math.max(Math.abs(d) / Math.max(from, .01), Math.abs(d) / .15);
+  const size = m >= .5 ? 'big' : m >= .2 ? 'some' : m >= .05 ? 'small' : 'none';
+  const dir = size === 'none' ? 'none' : d < 0 ? 'help' : 'hurt';
+  const words = {
+    help: {big: ['Big improvement', 'تحسّن كبير'], some: ['Clear improvement', 'تحسّن واضح'], small: ['Small improvement', 'تحسّن بسيط']},
+    hurt: {big: ['Much worse', 'أسوأ بكتير'], some: ['Worse', 'أسوأ'], small: ['A little worse', 'أسوأ شوية']},
+    none: {none: ['Almost no difference', 'تقريباً مفيش فرق']}};
+  const w = words[dir][size];
+  return {dir, size, weight: m, en: w[0], ar: w[1]};
+}
+const HZ = {next_month: ['next month', 'الشهر الجاي'], two_years: ['next 2 years', 'السنتين الجايين']};
+function wiItem(x, hz, now) {
+  const c = changeOf(x.from, x.to), moved = now && x.after && x.after.level !== now.level && x.after.en !== now.en;
+  const icon = c.dir === 'help' ? svg('check', '#166534', 18) : c.dir === 'hurt' ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9a3412" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>' : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#625866" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg>';
+  const bg = c.dir === 'help' ? 'var(--ok-bg)' : c.dir === 'hurt' ? 'var(--bad-bg)' : 'var(--ln)';
+  return `<div class="wi" style="flex-direction:row;gap:14px;align-items:flex-start">
+    <div style="width:36px;height:36px;border-radius:12px;background:${bg};display:flex;align-items:center;justify-content:center;flex-shrink:0">${icon}</div>
+    <div style="display:flex;flex-direction:column;gap:8px;flex-grow:1;min-width:0">
+      <span style="font-size:15px;font-weight:700">${T(x.en, x.ar)}</span>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+        <span style="font-size:14px;font-weight:600;color:${c.dir === 'help' ? 'var(--ok)' : c.dir === 'hurt' ? 'var(--bad)' : 'var(--mu)'}">${T(c.en, c.ar)}</span>
+        ${x.after ? `<span class="xs mu">·</span><span class="xs mu">${moved ? T('you would move to', 'هتبقى') : T('you stay at', 'هتفضل')}</span>${levelChip(x.after)}` : ''}
+      </div>
+      <span class="xs mu">${T('Affects your ' + HZ[hz][0], 'بيأثر على ' + HZ[hz][1])}${SHOWNUM ? ` · <span dir="ltr">${pct(x.from)} → ${pct(x.to)}</span>` : ''}</span>
+    </div></div>`;
+}
+function viewWhatIf() {
+  if (!R || R._err) return viewHome();
+  const W = R.what_if, now = W.now || {};
+  const all = [];
+  ['next_month', 'two_years'].forEach(hz => (W[hz] || []).forEach(x => all.push({x, hz, c: changeOf(x.from, x.to)})));
+  const group = d => all.filter(o => o.c.dir === d).sort((a, b) => b.c.weight - a.c.weight).map(o => wiItem(o.x, o.hz, now[o.hz])).join('');
+  const helps = group('help'), hurts = group('hurt'), none = group('none');
+  if (!TRY) TRY = {income: S.profile.income, instalments: S.profile.instalments, living: S.profile.living, paid: hasCard() && S.months.length ? S.months[S.months.length - 1].paid : 0};
+  const sl = (k, l, max, step) => `<div class="fld"><label for="t_${k}">${l} <span class="hint" id="v_${k}">${num(TRY[k])}</span></label><input class="range" type="range" id="t_${k}" data-try="${k}" min="0" max="${max}" step="${step}" value="${TRY[k]}"></div>`;
+  const last = hasCard() && S.months.length ? S.months[S.months.length - 1] : null;
+  const nowRow = (hz) => now[hz] ? `<div style="display:flex;flex-direction:column;gap:6px"><span class="xs" style="color:var(--dark-mu)">${T('Your ' + HZ[hz][0] + ', now', HZ[hz][1] + '، دلوقتي')}</span>${levelChip(now[hz])}</div>` : '';
+  const list = (title, sub, body) => body ? `<section class="card" style="flex:1 1 380px;gap:0;padding-top:20px"><h2>${title}</h2><span class="sm mu" style="margin:4px 0 6px">${sub}</span>${body}</section>` : '';
+  return `<div class="top"><div><h1>${T('What if?', 'ماذا لو؟')}</h1><div class="sm mu" style="margin-top:6px;max-width:620px">${T('What would happen to your situation if one thing changed. Each line was worked out again by the model with your own numbers.', 'إيه اللي هيحصل لوضعك لو حاجة واحدة اتغيّرت. كل سطر اتحسب من جديد بأرقامك إنت.')}</div></div>
+      <div class="card dark" style="flex-direction:row;flex-wrap:wrap;gap:22px;padding:16px 22px;border-radius:22px">${nowRow('next_month')}${nowRow('two_years')}</div></div>
+    <div class="row" style="align-items:flex-start">
+      ${list(T('Things that help you', 'حاجات بتحميك'), T('Do more of these', 'حاول تعمل دول'), helps)}
+      ${list(T('Things that hurt you', 'حاجات بتأذيك'), T('Watch out for these', 'خلي بالك من دول'), hurts)}
+    </div>
+    ${none ? `<section class="card" style="gap:0;padding-top:20px"><h2>${T('Makes little difference for you', 'مش هتفرق معاك كتير')}</h2>${none}</section>` : ''}
+    <section class="card" style="gap:18px"><div><h2>${T('Try my own change', 'جرّب تغيير بنفسك')}</h2><span class="sm mu">${T('Move a slider and see where you would end up. Nothing is saved.', 'حرّك أي سلايدر وشوف وضعك هيبقى إيه. مفيش حاجة بتتحفظ.')}</span></div>
+      <div class="row" style="gap:20px">
+        ${sl('income', T('Monthly income', 'الدخل الشهري'), Math.max(50000, S.profile.income * 2), 500)}
+        ${sl('instalments', T('Loan instalments', 'الأقساط'), Math.max(20000, S.profile.instalments * 2), 250)}
+        ${sl('living', T('Living costs', 'المصاريف'), Math.max(30000, S.profile.living * 2), 250)}
+        ${last ? sl('paid', T("This month's card payment", 'سداد البطاقة الشهر ده'), Math.max(1000, last.bill, S.months.length > 1 ? S.months[S.months.length - 2].bill : 0), 100) : ''}
+      </div>
+      <div id="tryOut" style="display:flex;flex-direction:column;gap:10px">${tryOut()}</div>
+    </section>
+    <div><button type="button" class="btn ghost small" data-act="shownum" aria-pressed="${SHOWNUM}">${SHOWNUM ? T('Hide the numbers', 'اخفي الأرقام') : T('Show the numbers', 'اعرض الأرقام')}</button>
+      <span class="xs mu" style="margin-inline-start:10px">${T('The exact chances behind each line, for anyone who wants them.', 'الاحتمالات بالظبط ورا كل سطر، لأي حد عايزها.')}</span></div>`;
+}
+function tryOut() {
+  if (!tryRes) return `<span class="sm mu">${T('Move a slider to see the result.', 'حرّك أي سلايدر علشان تشوف النتيجة.')}</span>`;
+  if (tryRes._err) return `<div class="err">${tryRes._err}</div>`;
+  const W = R.what_if.now || {}, N = tryRes.what_if.now || {};
+  const left0 = R.budget.left, left1 = tryRes.budget.left, gapGrows = left1 < 0 && left1 < left0;
+  const line = (hz, a, b) => {
+    if (!W[hz] || !N[hz]) return '';
+    let c = changeOf(a, b); const moved = W[hz].en !== N[hz].en;
+    // a monthly gap overrides what the curves say: the model has almost no data there (see darra/gmsc.py)
+    if (left1 < 0 && c.dir === 'help') c = {dir: 'hurt', en: 'Stays high while you spend more than you earn', ar: 'هيفضل خطر طول ما بتصرف أكتر من دخلك'};
+    else if (hz === 'two_years' && gapGrows && (left0 - left1) >= .25 * Math.max(R.budget.income, 1)) c = {dir: 'hurt', en: 'Much worse', ar: 'أسوأ بكتير'};
+    return `<div style="background:var(--bg);border-radius:18px;padding:14px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+      <span style="font-size:14px;font-weight:700;min-width:140px">${T('Your ' + HZ[hz][0], HZ[hz][1])}</span>
+      ${levelChip(W[hz])}<span aria-hidden="true">${ar() ? '←' : '→'}</span>${levelChip(N[hz])}
+      <span style="font-size:14px;font-weight:600;color:${c.dir === 'help' ? 'var(--ok)' : c.dir === 'hurt' ? 'var(--bad)' : 'var(--mu)'}">${moved || c.en.startsWith('Stays') ? '' : T('same level, ', 'نفس المستوى، ')}${T(c.en.toLowerCase(), c.ar)}</span>
+      ${SHOWNUM ? `<span class="xs mu" dir="ltr">${pct(a)} → ${pct(b)}</span>` : ''}</div>`;
+  };
+  // money left each month: plain arithmetic, shown first so a growing gap is never hidden by a flat model curve
+  const money = `<div style="background:var(--bg);border-radius:18px;padding:14px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+      <span style="font-size:14px;font-weight:700;min-width:140px">${T('Money left each month', 'الباقي من دخلك كل شهر')}</span>
+      <b dir="ltr" style="font-size:18px;color:${left0 < 0 ? 'var(--bad)' : 'var(--ink)'}">${num(left0)}</b><span aria-hidden="true">${ar() ? '←' : '→'}</span>
+      <b dir="ltr" style="font-size:18px;color:${left1 < 0 ? 'var(--bad)' : 'var(--ok)'}">${num(left1)}</b>
+      ${left1 < 0 ? `<span style="font-size:14px;font-weight:600;color:var(--bad)">${T(`You would spend ${num(-left1)} more than you earn every month. That is a crisis by itself.`, `هتصرف ${num(-left1)} أكتر من دخلك كل شهر، وده أزمة لوحده.`)}</span>` : ''}</div>`;
+  const h = R.health.score != null && tryRes.health.score != null
+    ? `<div style="background:var(--bg);border-radius:18px;padding:14px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center"><span style="font-size:14px;font-weight:700;min-width:140px">${T('Financial health', 'صحتك المالية')}</span><b dir="ltr" style="font-size:18px">${R.health.score} → ${tryRes.health.score}</b><span class="xs mu">${T('out of 100', 'من 100')}</span></div>` : '';
+  return money + (R.next_month && tryRes.next_month ? line('next_month', R.next_month.probability, tryRes.next_month.probability) : '') +
+    line('two_years', R.two_years.probability, tryRes.two_years.probability) + h +
+    `<span class="xs mu">${T('"Next month" looks at your card payments; income and costs are judged by the "money left" line and the 2-year view.', '"الشهر الجاي" بيبص على سداد البطاقة؛ الدخل والمصاريف بيبانوا في سطر "الباقي من دخلك" وفي السنتين الجايين.')}</span>`;
+}
+function wireTry() {
+  document.querySelectorAll('[data-try]').forEach(el => el.addEventListener('input', e => {
+    const k = e.target.dataset.try; TRY[k] = +e.target.value; document.getElementById('v_' + k).textContent = num(TRY[k]);
+    clearTimeout(tryTimer); tryTimer = setTimeout(async () => {
+      const months = S.months.map(m => ({...m})); if (months.length) months[months.length - 1].paid = TRY.paid;
+      try { tryRes = await analyze(payload({income: TRY.income, instalments: TRY.instalments, living: TRY.living, months})); } catch (err) { tryRes = {_err: err.message}; }
+      const o = document.getElementById('tryOut'); if (o) o.innerHTML = tryOut();
+    }, 250);
+  }));
+}
+
+// ============================================================================ Log in / Create account
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+function viewAuth() {
+  const sign = AUTH.mode === 'signup';
+  const tab = (k, l) => `<button type="button" class="opt ${AUTH.mode === k ? 'on' : ''}" aria-pressed="${AUTH.mode === k}" data-authmode="${k}">${l}</button>`;
+  const fld = (id, l, type, ac, hint) => `<div class="fld" style="flex:1 1 100%"><label for="${id}">${l}${hint ? ` <span class="hint">${hint}</span>` : ''}</label><div class="inp"><input id="${id}" type="${type}" autocomplete="${ac}" ${id === 'a_user' ? `autocapitalize="none" spellcheck="false" value="${esc(AUTH.user)}"` : ''}></div></div>`;
+  return `<div style="display:flex;justify-content:center;padding:20px 0"><section class="card" style="width:100%;max-width:460px;gap:18px;padding:30px">
+    <div style="display:flex;flex-direction:column;gap:6px"><h1>${sign ? T('Create your account', 'اعمل حسابك') : T('Welcome back', 'أهلاً بيك تاني')}</h1>
+      <span class="sm mu">${T('Darra warns you early about money trouble, tells you why, and what you can do about it.', 'درع بينبّهك بدري لو فيه أزمة مالية جاية، ويقولك ليه، وتعمل إيه.')}</span></div>
+    <div class="opts" role="group" aria-label="${T('Account', 'الحساب')}">${tab('login', T('Log in', 'تسجيل دخول'))}${tab('signup', T('Create account', 'حساب جديد'))}</div>
+    <form id="authForm" style="display:flex;flex-direction:column;gap:14px" novalidate>
+      ${fld('a_user', T('Username', 'اسم المستخدم'), 'text', 'username', sign ? T('3–30 letters or numbers', 'من 3 لـ 30 حرف أو رقم') : '')}
+      ${fld('a_pass', T('Password', 'الباسورد'), 'password', sign ? 'new-password' : 'current-password', sign ? T('at least 8 characters', '8 حروف على الأقل') : '')}
+      ${sign ? fld('a_pass2', T('Repeat the password', 'اكتب الباسورد تاني'), 'password', 'new-password') : ''}
+      ${AUTH.err ? `<div class="err" role="alert">${esc(AUTH.err)}</div>` : ''}
+      <button class="btn" type="submit" ${AUTH.busy ? 'disabled' : ''}>${AUTH.busy ? T('Please wait…', 'استنى…') : sign ? T('Create account', 'اعمل الحساب') : T('Log in', 'ادخل')}</button>
+    </form>
+    ${sign ? `<span class="xs mu">${T('No email needed. There is no password reset, so keep your password safe.', 'مش محتاج إيميل. ومفيش استرجاع للباسورد، فاحفظه كويس.')}</span>` : ''}
+  </section></div>`;
+}
+document.addEventListener('submit', async e => {
+  if (e.target.id !== 'authForm') return;
+  e.preventDefault();
+  const u = document.getElementById('a_user').value.trim(), pw = document.getElementById('a_pass').value;
+  const sign = AUTH.mode === 'signup';
+  AUTH.user = u;
+  // checked here first so the message is in the page language; the server checks the same rules again
+  if (!/^[A-Za-z0-9_.-]{3,30}$/.test(u)) { AUTH.err = T('Username: 3–30 English letters or numbers (also _ . -), no spaces.', 'اسم المستخدم: من 3 لـ 30 حرف إنجليزي أو رقم (ومسموح _ . -) من غير مسافات.'); paint(); return; }
+  if (pw.length < 8) { AUTH.err = T('The password must be at least 8 characters.', 'الباسورد لازم يكون 8 حروف على الأقل.'); paint(); return; }
+  if (sign && pw !== document.getElementById('a_pass2').value) { AUTH.err = T('The two passwords are not the same.', 'الباسوردين مش زي بعض.'); paint(); return; }
+  AUTH.busy = true; AUTH.err = ''; paint();
+  try {
+    const r = await api(sign ? '/auth/signup' : '/auth/login', 'POST', {username: u, password: pw});
+    S.token = r.token; save();
+    takeMe(await api('/me'));
+    AUTH = {mode: 'login', err: '', busy: false, user: ''};
+    location.hash = '#home'; paint(); if (S.profile) refresh();
+  } catch (err) { AUTH.busy = false; AUTH.err = err.message; paint(); }
+});
+
+// ============================================================================ Setup + Profile (same form)
+let F = null;
+function blankForm() {
+  const k = monthKey();
+  return {age: 30, dependents: 0, income: '', instalments: '', living: '', savings: '', late1: 0, late2: 0, late3: 0, hasCard: null, limit: '',
+    months: [-2, -1, 0].map(o => ({key: shiftKey(k, o), bill: '', paid: '', status: null}))};
+}
+function formFromState() {
+  const p = S.profile, k = monthKey();
+  const ms = S.months.length >= 3 ? S.months.slice(-6).map(m => ({...m})) : [-2, -1, 0].map(o => ({key: shiftKey(k, o), bill: '', paid: '', status: null}));
+  return {...p, months: ms};
+}
+function stepper(k, label, hint) {
+  return `<div class="fld" style="flex:1 1 220px"><span class="q">${label}${hint ? ` <span class="hint">${hint}</span>` : ''}</span><div class="step"><button type="button" data-step="${k}" data-d="-1" aria-label="${T('less', 'أقل')}">−</button><b id="st_${k}">${F[k]}</b><button type="button" data-step="${k}" data-d="1" aria-label="${T('more', 'أكتر')}">+</button></div></div>`;
+}
+function viewForm(isSetup) {
+  const cardQ = `<div style="display:flex;flex-direction:column;gap:10px"><span class="q" id="q_card">${T('Do you have a credit card?', 'عندك بطاقة ائتمان؟')}</span>
+    <div class="opts" role="group" aria-labelledby="q_card" style="max-width:420px"><button type="button" class="opt ${F.hasCard === true ? 'on' : ''}" aria-pressed="${F.hasCard === true}" data-card="1">${T('Yes', 'أيوه')}</button><button type="button" class="opt ${F.hasCard === false ? 'on' : ''}" aria-pressed="${F.hasCard === false}" data-card="0">${T('No', 'لأ')}</button></div></div>`;
+  const months = F.hasCard ? `<div class="row" style="gap:16px">${money('f_limit', T('Card limit', 'حد البطاقة'), F.limit)}</div>
+    <span class="q" style="margin-top:6px">${isSetup ? T('Your last 3 card bills', 'آخر 3 فواتير للبطاقة') : T('Saved months', 'الشهور المحفوظة')}</span>
+    <div class="mtable">${F.months.map((m, i) => `<div class="mrow"><span class="mname">${monthName(m.key, true)} ${m.key.slice(0, 4)}${m.key === monthKey() ? ' • ' + T('this month', 'الشهر ده') : ''}</span>
+      ${money('f_bill_' + i, T('Bill', 'الفاتورة'), m.bill)}${money('f_paid_' + i, T('Paid', 'دفعت'), m.paid)}
+      <div class="fld"><label for="f_st_${i}">${T('Payment', 'السداد')}</label><select id="f_st_${i}" data-mi="${i}"><option value="">${T('Choose…', 'اختار…')}</option>${STATUS.map(s => `<option value="${s.code}" ${+m.status === s.code && m.status !== null && m.status !== '' ? 'selected' : ''}>${T(s.en, s.ar)}</option>`).join('')}</select></div></div>`).join('')}</div>` : '';
+  return `<div class="top"><div><h1>${isSetup ? T(`Welcome, ${esc(S.user || '')}`, `أهلاً بيك يا ${esc(S.user || '')}`) : T('My profile', 'بياناتي')}</h1>
+      <div class="sm mu" style="margin-top:6px;max-width:640px">${isSetup ? T('A few questions about your money. It takes 2 minutes, and you only do it once. Use the same currency for every amount.', 'شوية أسئلة عن فلوسك. بياخدوا دقيقتين، ومرة واحدة بس. اكتب كل المبالغ بنفس العملة.') : T('Change anything here and your results update.', 'غيّر أي حاجة هنا والنتايج هتتحدّث.')}</div></div></div>
+    <section class="card" style="gap:18px"><h2>${T('About you', 'عنك')}</h2>
+      <div class="row" style="gap:16px">
+        <div class="fld"><label for="f_age">${T('Age', 'السن')}</label><div class="inp"><input id="f_age" inputmode="numeric" value="${F.age}"></div></div>
+        ${stepper('dependents', T('People who depend on you', 'عدد اللي بتصرف عليهم'), T('children, parents…', 'أولاد، أهل…'))}
+      </div></section>
+    <section class="card" style="gap:18px"><h2>${T('Money each month', 'فلوسك كل شهر')}</h2>
+      <div class="row" style="gap:16px">
+        ${money('f_income', T('Monthly income', 'الدخل الشهري'), F.income, T('after tax', 'بعد الضرايب'))}
+        ${money('f_instalments', T('Loan instalments', 'الأقساط'), F.instalments, T('car, personal loan, phone…', 'عربية، قرض، موبايل…'))}
+        ${money('f_living', T('Living costs', 'المصاريف المعيشية'), F.living, T('rent, food, school, bills', 'إيجار، أكل، مدارس، فواتير'))}
+        ${money('f_savings', T('Savings you can use now', 'مدخرات تقدر تستخدمها دلوقتي'), F.savings)}
+      </div></section>
+    <section class="card" style="gap:18px"><h2>${T('Late payments in the last 2 years', 'التأخير في السداد في آخر سنتين')}</h2>
+      <span class="sm mu" style="margin-top:-8px">${T('Count every loan, instalment or card payment you were late on.', 'احسب أي قسط أو قرض أو بطاقة اتأخرت فيه.')}</span>
+      <div class="row" style="gap:16px">${stepper('late1', T('1–2 months late', 'متأخر شهر لشهرين'), T('times', 'مرات'))}${stepper('late2', T('2–3 months late', 'متأخر 2 لـ 3 شهور'), T('times', 'مرات'))}${stepper('late3', T('More than 3 months late', 'متأخر أكتر من 3 شهور'), T('times', 'مرات'))}</div></section>
+    <section class="card" style="gap:18px"><h2>${T('Credit card', 'بطاقة الائتمان')}</h2>${cardQ}${months}</section>
+    <div id="f_err"></div>
+    <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between">
+      <button class="btn" type="button" data-act="${isSetup ? 'finishSetup' : 'saveProfile'}">${isSetup ? T('See my financial health', 'شوف صحتك المالية') : T('Save changes', 'احفظ التغييرات')}</button>
+      ${isSetup ? '' : `<button class="btn ghost" type="button" data-act="wipe">${T('Delete my account', 'امسح حسابي')}</button>`}</div>`;
+}
+function viewSetup() { if (!F) F = blankForm(); return viewForm(true); }
+function viewProfile() { if (!F || F._for !== 'profile') { F = formFromState(); F._for = 'profile'; } return viewForm(false); }
+
+function readForm() {
+  const g = id => readMoney(id);
+  F.age = +document.getElementById('f_age').value || F.age;
+  F.income = g('f_income'); F.instalments = g('f_instalments'); F.living = g('f_living'); F.savings = g('f_savings');
+  if (F.hasCard) {
+    F.limit = g('f_limit');
+    F.months.forEach((m, i) => { m.bill = g('f_bill_' + i); m.paid = g('f_paid_' + i); const v = document.getElementById('f_st_' + i).value; m.status = v === '' ? null : +v; });
+  }
+}
+function checkForm() {
+  if (!(F.age >= 18 && F.age <= 100)) return T('Age must be between 18 and 100.', 'السن لازم يكون بين 18 و100.');
+  if (!(F.income > 0)) return T('Please enter your monthly income.', 'اكتب دخلك الشهري.');
+  if (F.hasCard === null) return T('Tell us if you have a credit card.', 'قولنا عندك بطاقة ائتمان ولا لأ.');
+  if (F.hasCard) {
+    if (!(F.limit > 0)) return T('Please enter your card limit.', 'اكتب حد البطاقة.');
+    if (F.months.some(m => m.status === null)) return T('Choose the payment for each month.', 'اختار السداد لكل شهر.');
+  }
+  return null;
+}
+async function commitForm() {
+  const body = {age: F.age, dependents: F.dependents, income: F.income, instalments: F.instalments, living: F.living, savings: F.savings,
+    late1: F.late1, late2: F.late2, late3: F.late3, hasCard: !!F.hasCard, limit: F.hasCard ? F.limit : 0};
+  if (F.hasCard) body.months = F.months.map(m => ({key: m.key, bill: m.bill, paid: m.paid, status: m.status}));
+  takeMe(await api('/me/profile', 'PUT', body));
+  F = null; TRY = null; tryRes = null;
+}
+
+// ============================================================================ events
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.authmode) { AUTH.mode = b.dataset.authmode; AUTH.err = ''; paint(); return; }
+  if (b.id === 'langBtn') { if (F && document.getElementById('f_age')) readForm(); S.lang = ar() ? 'en' : 'ar'; save(); paint(); return; }
+  if (b.dataset.status != null) { CI.bill = readMoney('ci_bill'); CI.paid = readMoney('ci_paid'); CI.status = +b.dataset.status; paint(); return; }
+  if (b.dataset.card != null) { readForm(); F.hasCard = b.dataset.card === '1'; paint(); return; }
+  if (b.dataset.step) { const k = b.dataset.step; F[k] = Math.max(0, Math.min(k === 'dependents' ? 15 : 20, (+F[k] || 0) + (+b.dataset.d))); document.getElementById('st_' + k).textContent = F[k]; return; }
+  const act = b.dataset.act;
+  if (act === 'logout') { api('/auth/logout', 'POST').catch(() => {}).finally(signedOut); }
+  else if (act === 'shownum') { SHOWNUM = !SHOWNUM; paint(); }
+  else if (act === 'nextmonth') { S.offset = (S.offset || 0) + 1; save(); CI = null; location.hash = '#home'; paint(); }
+  else if (act === 'finishSetup' || act === 'saveProfile') {
+    readForm(); const err = checkForm();
+    if (err) { document.getElementById('f_err').innerHTML = `<div class="err">${err}</div>`; return; }
+    b.disabled = true;
+    commitForm().then(() => { R = null; location.hash = '#home'; refresh(); })
+      .catch(err => { b.disabled = false; const el = document.getElementById('f_err'); if (el) el.innerHTML = `<div class="err">${esc(err.message)}</div>`; });
+  }
+  else if (act === 'wipe') { if (confirmWipe()) api('/me', 'DELETE').then(signedOut).catch(err => { const el = document.getElementById('f_err'); if (el) el.innerHTML = `<div class="err">${esc(err.message)}</div>`; }); }
+  else if (act === 'saveCheckin') {
+    CI.bill = readMoney('ci_bill'); CI.paid = readMoney('ci_paid');
+    if (CI.status === null) { document.getElementById('ci_err').innerHTML = `<div class="err">${T('Choose how your payment went this month.', 'اختار وضع السداد الشهر ده.')}</div>`; return; }
+    b.disabled = true;
+    api('/me/months', 'PUT', {key: CI.key, bill: CI.bill, paid: CI.paid, status: CI.status})
+      .then(me => { takeMe(me); CI = null; TRY = null; tryRes = null; location.hash = '#home'; refresh(); })
+      .catch(err => { b.disabled = false; document.getElementById('ci_err').innerHTML = `<div class="err">${esc(err.message)}</div>`; });
+  }
+});
+// a two-step delete without browser dialogs: first click arms the button
+let wipeArmed = false;
+function confirmWipe() {
+  if (wipeArmed) { wipeArmed = false; return true; }
+  wipeArmed = true; const b = document.querySelector('[data-act="wipe"]'); if (b) b.textContent = T('Click again to delete your account', 'دوس تاني علشان تمسح حسابك');
+  setTimeout(() => { wipeArmed = false; }, 4000); return false;
+}
+document.addEventListener('focusout', e => { if (e.target.matches('[data-money]')) { const v = readMoney(e.target.id); e.target.value = e.target.value === '' ? '' : num(v); } });
+window.addEventListener('hashchange', () => { if (route() !== 'profile' && F && F._for === 'profile') F = null; paint(); });
+
+paint();
+if (S.token) api('/me').then(me => { takeMe(me); paint(); if (S.profile) refresh(); })
+  .catch(() => { S.loading = false; if (!S.user) signedOut(); });
+</script>
+</body>
+</html>
