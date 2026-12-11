@@ -1,7 +1,7 @@
 # Darra AI (درع)
-Website Link:https://darra-ai-maryem.azurewebsites.net/
-Demo Video:-https://drive.google.com/file/d/1NaUgMDlR_i0cwu3evNRP9mp4M8Ktppa4/view?usp=sharing
-Website Link: [Website](https://darra-ai-maryem.azurewebsites.net/) | Demo Video: [Watch Video](https://drive.google.com/file/d/1NaUgMDlR_i0cwu3evNRP9mp4M8Ktppa4/view?usp=sharing)
+
+Website Link: [Website](https://darra-ai-maryem.azurewebsites.net/)
+| Demo Video: [Watch Video](https://drive.google.com/file/d/1NaUgMDlR_i0cwu3evNRP9mp4M8Ktppa4/view?usp=sharing)
 
 From Crisis Prediction to Financial Resilience: an early-warning system for personal financial health.
 
